@@ -23,5 +23,6 @@ public class Menu {
     }
 
     public static void menuLoop() {
+        System.out.println(optMessage);
     }
 }
