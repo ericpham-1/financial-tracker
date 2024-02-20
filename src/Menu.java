@@ -2,7 +2,6 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Menu {
-    // this is a test mayyyy
     private static final Scanner scanner = new Scanner(System.in);
     private static final ArrayList<String> options = new ArrayList<>();
     static {
