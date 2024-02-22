@@ -6,10 +6,15 @@ public class Menu {
     private static final ArrayList<String> options = new ArrayList<>();
     static {
         options.add("Exit");
+        options.add("Add Expense (By Category)");
+        options.add("Add income");
+        options.add("Add a target spending limit");
+        options.add("Add savings goals");
+
     }
 
     private static String optMessage = """
-            Message hooray!!
+            Store and access monthly/weekly expenses
             \tMenu Options
             """;
 
