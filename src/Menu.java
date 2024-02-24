@@ -43,7 +43,7 @@ public class Menu {
                 case 4 -> menuSavingGoals();
                 default -> System.out.printf("Option %d not recognized%n", option);  // if the user inputs something that is not recognized
             }
-            System.out.println("Press Enter key to continue...");
+            System.out.println("Press Enter key again to continue...");
             scanner.nextLine();
             System.out.println(optMessage);
              choice = scanner.nextLine();
@@ -53,8 +53,82 @@ public class Menu {
     }
 
     private static void menuAddExpense() {
-
+        boolean success;
+        do {
+            System.out.println("Enter information about a new expense!");
+            String name = getName();
+            int foodExpenses = getFood();
+            int rentExpenses = getRent();
+            int entertainmentExpenses = getEntertainment();
+            int transportationExpenses = getTransportation();
+            int otherExpenses = getOthers();
+            success = Data.storeExpenses(name, foodExpenses, rentExpenses, entertainmentExpenses, transportationExpenses, otherExpenses);
+            // If expense is already stored, prompts to try again
+            if (!success){
+                System.out.println("Expense already exists! \nTry again");
+            }
+        } while(!success);
     }
+
+    // Function to enter a name
+    private static String getName() {
+        String name;
+        // Ensuring name is not empty
+        do {
+            System.out.println("Enter a name: ");
+            name = scanner.nextLine().trim();
+        } while(name.isEmpty());
+        return name;
+    }
+
+    // Function to get food expenses
+    private static int getFood() {
+        String food;
+        do {
+            System.out.println("Enter your food expenses: ");
+            food = scanner.nextLine().trim();
+        } while (food.isEmpty());
+        // Parsing for integers
+        return Integer.parseInt(food);
+    }
+
+    private static int getRent() {
+        String rent;
+        do {
+            System.out.println("Enter your rent expenses: ");
+            rent = scanner.nextLine().trim();
+        } while (rent.isEmpty());
+        // note: all the functions will crash if not given an int value for now (will change)
+        return Integer.parseInt(rent);
+    }
+
+    private static int getEntertainment() {
+        String entertainment;
+        do {
+            System.out.println("Enter your entertainment expenses: ");
+            entertainment = scanner.nextLine().trim();
+        } while (entertainment.isEmpty());
+        return Integer.parseInt(entertainment);
+    }
+
+    private static int getTransportation() {
+        String transportation;
+        do {
+            System.out.println("Enter your transportation expenses: ");
+            transportation = scanner.nextLine().trim();
+        } while (transportation.isEmpty());
+        return Integer.parseInt(transportation);
+    }
+
+    private static int getOthers() {
+        String others;
+        do {
+            System.out.println("Enter all other expenses: ");
+            others = scanner.nextLine().trim();
+        } while (others.isEmpty());
+        return Integer.parseInt(others);
+    }
+
     private static void menuEnterIncome() {
 
     }
