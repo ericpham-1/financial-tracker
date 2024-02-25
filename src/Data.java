@@ -17,7 +17,7 @@ public class Data {
     public static boolean storeExpenses(String name, String email, int foodExpenses, int rentExpenses, int entertainmentExpenses, int transportationExpenses, int otherExpenses) {
     // returning true for now so the code runs
         // to make sure that no existing expense accounts are under the same name and email
-        if(checkExistExpenses(name, email)) {
+        if(!checkExistExpenses(name, email)) {
             Object[] expense = new Object[8];
             expense[INDEX_NAME] = name;
             expense[INDEX_EMAIL] = email;
