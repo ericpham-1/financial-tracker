@@ -57,6 +57,7 @@ public class Menu {
         do {
             System.out.println("Enter information about a new expense!");
             String name = getName();
+            String email = getEmail();
             int foodExpenses = getFood();
             int rentExpenses = getRent();
             int entertainmentExpenses = getEntertainment();
@@ -78,6 +79,16 @@ public class Menu {
             System.out.println("Enter a name: ");
             name = scanner.nextLine().trim();
         } while(name.isEmpty());
+        return name;
+    }
+
+    // Function to enter an email
+    public static String getEmail() {
+        String name;
+        do {
+            System.out.println("Enter an @ucalgary.ca email address: ");
+            name = scanner.nextLine().trim();
+        } while(!name.endsWith("@ucalgary.ca"));
         return name;
     }
 
