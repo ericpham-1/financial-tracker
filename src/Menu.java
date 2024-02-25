@@ -6,8 +6,10 @@ public class Menu {
     private static final ArrayList<String> options = new ArrayList<>();
     static {
         options.add("Exit");
-        options.add("Add Expense (By Category)");
+        options.add("Add Expense (by category)");
         options.add("Add income");
+        options.add("View current balance");
+        options.add("View transaction history");
         options.add("Add a target spending limit");
         options.add("Add savings goals");
 
@@ -38,9 +40,11 @@ public class Menu {
             }
             switch (option) {
                 case 1 -> menuAddExpense();
-                case 2 -> menuEnterIncome();
-                case 3 -> menuSpendingLimit();
-                case 4 -> menuSavingGoals();
+                case 2 -> menuAddIncome();
+                case 3 -> menuCurrentBalance();
+                case 4 -> menuTransactionHistory();
+                case 5 -> menuSpendingLimit();
+                case 6 -> menuSavingGoals();
                 default -> System.out.printf("Option %d not recognized%n", option);  // if the user inputs something that is not recognized
             }
             System.out.println("Press Enter key again to continue...");
@@ -140,15 +144,26 @@ public class Menu {
         return Integer.parseInt(others);
     }
 
-    private static void menuEnterIncome() {
+    private static void menuAddIncome() {
 
     }
+
+    private static void menuCurrentBalance() {
+        // Enter email and view current balance for that account
+    }
+
+    private static void menuTransactionHistory() {
+
+    }
+
     private static void menuSpendingLimit() {
 
     }
+
     private static void menuSavingGoals() {
 
     }
+
 }
 
 // test comment
