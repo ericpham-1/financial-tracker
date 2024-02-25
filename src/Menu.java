@@ -56,12 +56,13 @@ public class Menu {
         boolean success;
         do {
             String name = getName();
+            String email = getEmail();
             int foodExpenses = getFood();
             int rentExpenses = getRent();
             int entertainmentExpenses = getEntertainment();
             int transportationExpenses = getTransportation();
             int otherExpenses = getOthers();
-            success = Data.storeExpenses(name, foodExpenses, rentExpenses, entertainmentExpenses, transportationExpenses, otherExpenses);
+            success = Data.storeExpenses(name, email, foodExpenses, rentExpenses, entertainmentExpenses, transportationExpenses, otherExpenses);
         } while(!success);
     }
 
@@ -73,6 +74,16 @@ public class Menu {
             System.out.println("Enter a name: ");
             name = scanner.nextLine().trim();
         } while(name.isEmpty());
+        return name;
+    }
+
+    // Function to enter an email
+    public static String getEmail() {
+        String name;
+        do {
+            System.out.println("Enter an @ucalgary.ca email address: ");
+            name = scanner.nextLine().trim();
+        } while(!name.endsWith("@ucalgary.ca"));
         return name;
     }
 
