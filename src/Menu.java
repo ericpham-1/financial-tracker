@@ -55,6 +55,7 @@ public class Menu {
     private static void menuAddExpense() {
         boolean success;
         do {
+            System.out.println("Enter information about a new expense!");
             String name = getName();
             String email = getEmail();
             int foodExpenses = getFood();
@@ -62,7 +63,11 @@ public class Menu {
             int entertainmentExpenses = getEntertainment();
             int transportationExpenses = getTransportation();
             int otherExpenses = getOthers();
-            success = Data.storeExpenses(name, email, foodExpenses, rentExpenses, entertainmentExpenses, transportationExpenses, otherExpenses);
+            success = Data.storeExpenses(name, foodExpenses, rentExpenses, entertainmentExpenses, transportationExpenses, otherExpenses);
+            // If expense is already stored, prompts to try again
+            if (!success){
+                System.out.println("Expense already exists! \nTry again");
+            }
         } while(!success);
     }
 
