@@ -12,6 +12,7 @@ public class Menu {
         options.add("View transaction history");
         options.add("Add a target spending limit");
         options.add("Add savings goals");
+        options.add("Calculate interest prediction");
 
     }
 
@@ -45,6 +46,7 @@ public class Menu {
                 case 4 -> menuTransactionHistory();
                 case 5 -> menuSpendingLimit();
                 case 6 -> menuSavingGoals();
+                case 7 -> menuInterestPrediction();
                 default -> System.out.printf("Option %d not recognized%n", option);  // if the user inputs something that is not recognized
             }
             System.out.println("Press Enter key again to continue...");
@@ -59,7 +61,7 @@ public class Menu {
     private static void menuAddExpense() {
         boolean success;
         do {
-            System.out.println("Enter information about a new expense!");
+            System.out.println("Enter information about expenses!");
             String name = getName();
             String email = getEmail();
             int foodExpenses = getFood();
@@ -145,7 +147,22 @@ public class Menu {
     }
 
     private static void menuAddIncome() {
+        System.out.println("Enter information about income:");
+        String name = getName();
+        String email = getEmail();
+        int incomeAmount = getIncomeAmount();
+        Data.storeIncome(name, email, incomeAmount);
+        System.out.println("Income stored successfully.");
+    }
 
+    private static int getIncomeAmount() {
+        String income;
+        do {
+            System.out.println("Enter the total income amount:");
+            income = scanner.nextLine().trim();
+        } while (income.isEmpty());
+        // Parsing for integers
+        return Integer.parseInt(income);
     }
 
     private static void menuCurrentBalance() {
@@ -153,7 +170,9 @@ public class Menu {
     }
 
     private static void menuTransactionHistory() {
-
+        // Enter email and view transaction history for that account
+        String email = getEmail();
+        System.out.println(email); // placeholder
     }
 
     private static void menuSpendingLimit() {
@@ -162,6 +181,10 @@ public class Menu {
 
     private static void menuSavingGoals() {
 
+    }
+
+    private static void menuInterestPrediction() {
+        // Choose account, get current balance, input interest rate and time frame, return result
     }
 
 }
