@@ -59,22 +59,16 @@ public class Menu {
     }
 
     private static void menuAddExpense() {
-        boolean success;
-        do {
-            System.out.println("Enter information about expenses!");
-            String name = getName();
-            String email = getEmail();
-            int foodExpenses = getFood();
-            int rentExpenses = getRent();
-            int entertainmentExpenses = getEntertainment();
-            int transportationExpenses = getTransportation();
-            int otherExpenses = getOthers();
-            success = Data.storeExpenses(name, email, foodExpenses, rentExpenses, entertainmentExpenses, transportationExpenses, otherExpenses);
-            // If expense is already stored, prompts to try again
-            if (!success){
-                System.out.println("Expense already exists! \nTry again");
-            }
-        } while(!success);
+        System.out.println("Enter information about an expense:");
+        String name = getName();
+        String email = getEmail();
+        int foodExpenses = getFood();
+        int rentExpenses = getRent();
+        int entertainmentExpenses = getEntertainment();
+        int transportationExpenses = getTransportation();
+        int otherExpenses = getOthers();
+        Data.storeExpenses(name, email, foodExpenses, rentExpenses, entertainmentExpenses, transportationExpenses, otherExpenses);
+        System.out.println("Expense stored successfully.");
     }
 
     // Function to enter a name
