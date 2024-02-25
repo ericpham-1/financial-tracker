@@ -55,7 +55,7 @@ public class Menu {
              choice = scanner.nextLine();
              option = Integer.parseInt(choice);
         }
-        System.out.println("Thanks for using this program.%nBye!%n");
+        System.out.printf("Thanks for using this program.%nBye!%n");
     }
 
     private static void menuAddExpense() {
