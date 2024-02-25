@@ -6,10 +6,13 @@ public class Menu {
     private static final ArrayList<String> options = new ArrayList<>();
     static {
         options.add("Exit");
-        options.add("Add Expense (By Category)");
+        options.add("Add Expense (by category)");
         options.add("Add income");
+        options.add("View current balance");
+        options.add("View transaction history");
         options.add("Add a target spending limit");
         options.add("Add savings goals");
+        options.add("Calculate interest prediction");
 
     }
 
@@ -38,9 +41,12 @@ public class Menu {
             }
             switch (option) {
                 case 1 -> menuAddExpense();
-                case 2 -> menuEnterIncome();
-                case 3 -> menuSpendingLimit();
-                case 4 -> menuSavingGoals();
+                case 2 -> menuAddIncome();
+                case 3 -> menuCurrentBalance();
+                case 4 -> menuTransactionHistory();
+                case 5 -> menuSpendingLimit();
+                case 6 -> menuSavingGoals();
+                case 7 -> menuInterestPrediction();
                 default -> System.out.printf("Option %d not recognized%n", option);  // if the user inputs something that is not recognized
             }
             System.out.println("Press Enter key again to continue...");
@@ -53,22 +59,16 @@ public class Menu {
     }
 
     private static void menuAddExpense() {
-        boolean success;
-        do {
-            System.out.println("Enter information about a new expense!");
-            String name = getName();
-            String email = getEmail();
-            int foodExpenses = getFood();
-            int rentExpenses = getRent();
-            int entertainmentExpenses = getEntertainment();
-            int transportationExpenses = getTransportation();
-            int otherExpenses = getOthers();
-            success = Data.storeExpenses(name, email, foodExpenses, rentExpenses, entertainmentExpenses, transportationExpenses, otherExpenses);
-            // If expense is already stored, prompts to try again
-            if (!success){
-                System.out.println("Expense already exists! \nTry again");
-            }
-        } while(!success);
+        System.out.println("Enter information about an expense:");
+        String name = getName();
+        String email = getEmail();
+        int foodExpenses = getFood();
+        int rentExpenses = getRent();
+        int entertainmentExpenses = getEntertainment();
+        int transportationExpenses = getTransportation();
+        int otherExpenses = getOthers();
+        Data.storeExpenses(name, email, foodExpenses, rentExpenses, entertainmentExpenses, transportationExpenses, otherExpenses);
+        System.out.println("Expense stored successfully.");
     }
 
     // Function to enter a name
@@ -140,15 +140,47 @@ public class Menu {
         return Integer.parseInt(others);
     }
 
-    private static void menuEnterIncome() {
-
+    private static void menuAddIncome() {
+        System.out.println("Enter information about income:");
+        String name = getName();
+        String email = getEmail();
+        int incomeAmount = getIncomeAmount();
+        Data.storeIncome(name, email, incomeAmount);
+        System.out.println("Income stored successfully.");
     }
+
+    private static int getIncomeAmount() {
+        String income;
+        do {
+            System.out.println("Enter the total income amount:");
+            income = scanner.nextLine().trim();
+        } while (income.isEmpty());
+        // Parsing for integers
+        return Integer.parseInt(income);
+    }
+
+    private static void menuCurrentBalance() {
+        // Enter email and view current balance for that account
+    }
+
+    private static void menuTransactionHistory() {
+        // Enter email and view transaction history for that account
+        String email = getEmail();
+        System.out.println(email); // placeholder
+    }
+
     private static void menuSpendingLimit() {
 
     }
+
     private static void menuSavingGoals() {
 
     }
+
+    private static void menuInterestPrediction() {
+        // Choose account, get current balance, input interest rate and time frame, return result
+    }
+
 }
 
 // test comment
