@@ -63,4 +63,9 @@ public class Data {
         incomes.add(income);
     }
 
+
+    public static ArrayList<Object[]> getAccountSummary(){
+        return expenses;
+    }
+    //
 }

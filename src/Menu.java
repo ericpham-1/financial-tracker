@@ -13,6 +13,8 @@ public class Menu {
         options.add("Add a target spending limit");
         options.add("Add savings goals");
         options.add("Calculate interest prediction");
+        options.add("View account summary");
+
     }
 
     private static String optMessage = """
@@ -27,6 +29,16 @@ public class Menu {
             sb.append(String.format("\t%d. %s\n", i, options.get(i)));
         }
         optMessage = sb.toString();
+    }
+    // Used in menuViewAccountSummary
+    private static final String SUMMARY_FORMAT = "%-20s\t%-20s%n\t%-6s\t%-6s\t%-13s\t%-9s\t%-6s\t";
+    private static final String ACCOUNT_HEADER = String.format("%-10s\t%-20s%n\t%-6s\t%-6s\t%-13s\t%-9s\t%-6s\t", "NAME", "EMAIL", "FOOD", "RENT",
+            "ENTERTAINMENT", "TRANSPORT", "OTHER");
+    private static String ACCOUNT_SEP = "";
+    static {
+        for (int i = 0; i < ACCOUNT_HEADER.length(); i ++) {
+            ACCOUNT_SEP += "-";
+        }
     }
 
     public static void menuLoop() {
@@ -46,6 +58,7 @@ public class Menu {
                 case 5 -> menuSpendingLimit();
                 case 6 -> menuSavingGoals();
                 case 7 -> menuInterestPrediction();
+                case 8 -> menuViewAccountSummary();
                 default -> System.out.printf("Option %d not recognized%n", option);  // if the user inputs something that is not recognized
             }
             System.out.println("Press Enter key again to continue...");
@@ -184,5 +197,14 @@ public class Menu {
     private static void menuInterestPrediction() {
         // Choose account, get current balance, input interest rate and time frame, return result
     }
+    private static void menuViewAccountSummary() {
+        System.out.println(ACCOUNT_HEADER);
+        System.out.println(ACCOUNT_SEP);
+        for (Object[] expense: Data.getAccountSummary()) {
+            System.out.printf(SUMMARY_FORMAT, expense[Data.INDEX_NAME], expense[Data.INDEX_EMAIL], expense[Data.INDEX_FOOD], expense[Data.INDEX_RENT],
+                    expense[Data.INDEX_ENTERTAINMENT], expense[Data.INDEX_TRANSPORTATION], expense[Data.INDEX_OTHER]);
+        }
+    }
+    //
 
 }
