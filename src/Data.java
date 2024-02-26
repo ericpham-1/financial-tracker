@@ -5,8 +5,8 @@ import java.time.LocalDateTime;
 
 public class Data {
     // creating an empty arraylist
-    private static final ArrayList<Object[]> expenses = new ArrayList<>();
-    private static final ArrayList<Object[]> incomes = new ArrayList<>();
+    private static final HashMap<String, ArrayList<Object[]>> expenses = new HashMap<>();
+    private static final HashMap<String, ArrayList<Object[]>> incomes = new HashMap<>();
 
     // hashset for duplicate email checking
     private static final HashSet<String> emails = new HashSet<>();
@@ -23,22 +23,32 @@ public class Data {
     public static final int INDEX_EXPENSE_TIMESTAMP = 8;
 
     public static boolean storeExpenses(String name, String email, int foodExpenses, int rentExpenses, int entertainmentExpenses, int transportationExpenses, int otherExpenses) {
-        // Checking if expenses are stored in the email given by the user
-        if (checkExistEmails(email)) {
-            Object[] expense = new Object[8];
-            expense[INDEX_NAME] = name;
-            expense[INDEX_EMAIL] = email;
-            expense[INDEX_FOOD] = foodExpenses;
-            expense[INDEX_RENT] = rentExpenses;
-            expense[INDEX_ENTERTAINMENT] = entertainmentExpenses;
-            expense[INDEX_TRANSPORTATION] = transportationExpenses;
-            expense[INDEX_OTHER] = otherExpenses;
-            expense[INDEX_WITHDRAW] = false;
-            expenses.add(expense);
-            return true;
+        // Add email to the set of unique emails
+        emails.add(email);
+
+        // Create an expense array
+        Object[] expense = new Object[9];
+        expense[INDEX_NAME] = name;
+        expense[INDEX_EMAIL] = email;
+        expense[INDEX_FOOD] = foodExpenses;
+        expense[INDEX_RENT] = rentExpenses;
+        expense[INDEX_ENTERTAINMENT] = entertainmentExpenses;
+        expense[INDEX_TRANSPORTATION] = transportationExpenses;
+        expense[INDEX_OTHER] = otherExpenses;
+        expense[INDEX_WITHDRAW] = false;
+        expense[INDEX_EXPENSE_TIMESTAMP] = LocalDateTime.now();
+
+        // Check if the email already exists in the expenses map
+        if (expenses.containsKey(email)) {
+            // Update existing expenses entry
+            expenses.get(email).add(expense);
         } else {
-            return false;
+            // Create a new entry for the email in the expenses map
+            ArrayList<Object[]> expensesList = new ArrayList<>();
+            expensesList.add(expense);
+            expenses.put(email, expensesList);
         }
+        return false;
     }
 
     // to check for duplicate emails
@@ -51,7 +61,6 @@ public class Data {
         return result;
     }
 
-
     // Variables for income indices
     public static final int INDEX_NAME_INCOME = 0;
     public static final int INDEX_EMAIL_INCOME = 1;
@@ -59,12 +68,25 @@ public class Data {
     public static final int INDEX_INCOME_TIMESTAMP = 3;
 
     public static void storeIncome(String name, String email, int incomeAmount) {
-        // Store the income
-        Object[] income = new Object[3];
-        income[INDEX_NAME] = name;
-        income[INDEX_EMAIL] = email;
-        income[INDEX_INCOME_AMOUNT] = incomeAmount;
-        incomes.add(income);
-    }
+        // Add email to the set of unique emails
+        emails.add(email);
 
+        // Create an income array
+        Object[] income = new Object[4];
+        income[INDEX_NAME_INCOME] = name;
+        income[INDEX_EMAIL_INCOME] = email;
+        income[INDEX_INCOME_AMOUNT] = incomeAmount;
+        income[INDEX_INCOME_TIMESTAMP] = LocalDateTime.now();
+
+        // Check if the email already exists in the incomes map
+        if (incomes.containsKey(email)) {
+            // Update existing income entry
+            incomes.get(email).add(income);
+        } else {
+            // Create a new entry for the email in the incomes map
+            ArrayList<Object[]> incomesList = new ArrayList<>();
+            incomesList.add(income);
+            incomes.put(email, incomesList);
+        }
+    }
 }
