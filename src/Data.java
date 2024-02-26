@@ -1,5 +1,7 @@
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.HashMap;
+import java.time.LocalDateTime;
 
 public class Data {
     // creating an empty arraylist
@@ -18,6 +20,7 @@ public class Data {
     public static final int INDEX_TRANSPORTATION = 5;
     public static final int INDEX_OTHER = 6;
     public static final int INDEX_WITHDRAW = 7;
+    public static final int INDEX_EXPENSE_TIMESTAMP = 8;
 
     public static boolean storeExpenses(String name, String email, int foodExpenses, int rentExpenses, int entertainmentExpenses, int transportationExpenses, int otherExpenses) {
         // Checking if expenses are stored in the email given by the user
@@ -53,6 +56,7 @@ public class Data {
     public static final int INDEX_NAME_INCOME = 0;
     public static final int INDEX_EMAIL_INCOME = 1;
     public static final int INDEX_INCOME_AMOUNT = 2;
+    public static final int INDEX_INCOME_TIMESTAMP = 3;
 
     public static void storeIncome(String name, String email, int incomeAmount) {
         // Store the income
