@@ -197,14 +197,22 @@ public class Menu {
     private static void menuInterestPrediction() {
         // Choose account, get current balance, input interest rate and time frame, return result
     }
+
     private static void menuViewAccountSummary() {
         System.out.println(ACCOUNT_HEADER);
         System.out.println(ACCOUNT_SEP);
-        for (Object[] expense: Data.getAccountSummary()) {
-            System.out.printf(SUMMARY_FORMAT, expense[Data.INDEX_NAME], expense[Data.INDEX_EMAIL], expense[Data.INDEX_FOOD], expense[Data.INDEX_RENT],
-                    expense[Data.INDEX_ENTERTAINMENT], expense[Data.INDEX_TRANSPORTATION], expense[Data.INDEX_OTHER]);
+
+        for (ArrayList<Object[]> expenseList : Data.expenses.values()) {
+            for (Object[] expense : expenseList) {
+                System.out.printf(SUMMARY_FORMAT,
+                        expense[Data.INDEX_NAME],
+                        expense[Data.INDEX_EMAIL],
+                        expense[Data.INDEX_FOOD],
+                        expense[Data.INDEX_RENT],
+                        expense[Data.INDEX_ENTERTAINMENT],
+                        expense[Data.INDEX_TRANSPORTATION],
+                        expense[Data.INDEX_OTHER]);
+            }
         }
     }
-    //
-
 }
