@@ -89,22 +89,9 @@ public class Data {
         // Add email to the set of unique emails
         emails.add(email);
 
-        // Create an income array
-        Object[] income = new Object[4];
-        income[INDEX_NAME_INCOME] = name;
-        income[INDEX_EMAIL_INCOME] = email;
-        income[INDEX_INCOME_AMOUNT] = incomeAmount;
-        income[INDEX_INCOME_TIMESTAMP] = LocalDateTime.now();
 
-        // Check if the email already exists in the incomes map
-        if (incomes.containsKey(email)) {
-            // Update existing income entry
-            incomes.get(email).add(income);
-        } else {
-            // Create a new entry for the email in the incomes map
-            ArrayList<Object[]> incomesList = new ArrayList<>();
-            incomesList.add(income);
-            incomes.put(email, incomesList);
-        }
+    public static ArrayList<Object[]> getAccountSummary(){
+        return expenses;
     }
+    //
 }
