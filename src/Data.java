@@ -42,6 +42,24 @@ public class Data {
         if (expenses.containsKey(email)) {
             // Update existing expenses entry
             expenses.get(email).add(expense);
+            // DEBUG THING PRINT MECHANISM LOL
+            System.out.println(expenses);
+            for (String emailLol : expenses.keySet()) {
+                System.out.println("Email: " + email);
+                for (Object[] expenseLol : expenses.get(emailLol)) {
+                    System.out.println("Expense:");
+                    System.out.println("\tName: " + expense[Data.INDEX_NAME]);
+                    System.out.println("\tEmail: " + expense[Data.INDEX_EMAIL]);
+                    System.out.println("\tFood Expenses: " + expense[Data.INDEX_FOOD]);
+                    System.out.println("\tRent Expenses: " + expense[Data.INDEX_RENT]);
+                    System.out.println("\tEntertainment Expenses: " + expense[Data.INDEX_ENTERTAINMENT]);
+                    System.out.println("\tTransportation Expenses: " + expense[Data.INDEX_TRANSPORTATION]);
+                    System.out.println("\tOther Expenses: " + expense[Data.INDEX_OTHER]);
+                    System.out.println("\tWithdraw: " + expense[Data.INDEX_WITHDRAW]);
+                    System.out.println("\tTimestamp: " + expense[Data.INDEX_EXPENSE_TIMESTAMP]);
+                }
+            }
+
         } else {
             // Create a new entry for the email in the expenses map
             ArrayList<Object[]> expensesList = new ArrayList<>();
