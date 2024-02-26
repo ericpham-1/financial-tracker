@@ -31,8 +31,10 @@ public class Menu {
         optMessage = sb.toString();
     }
     // Used in menuViewAccountSummary
-    private static final String SUMMARY_FORMAT = "%-20s\t%-20s%n\t%-6s\t%-6s\t%-13s\t%-9s\t%-6s\t";
-    private static final String ACCOUNT_HEADER = String.format("%-10s\t%-20s%n\t%-6s\t%-6s\t%-13s\t%-9s\t%-6s\t", "NAME", "EMAIL", "FOOD", "RENT",
+//    private static final String SUMMARY_FORMAT = "%-20s\t%-20s%n\t%-6s\t%-6s\t%-13s\t%-9s\t%-6s\t";
+    private static final String SUMMARY_FORMAT = "%-20s %-20s %10s %10s %15s %15s %10s%n";
+
+    private static final String ACCOUNT_HEADER = String.format("%-20s %-20s %10s %10s %15s %15s %10s%n", "NAME", "EMAIL", "FOOD", "RENT",
             "ENTERTAINMENT", "TRANSPORT", "OTHER");
     private static String ACCOUNT_SEP = "";
     static {
@@ -182,8 +184,6 @@ public class Menu {
 
     private static void menuTransactionHistory() {
         // Enter email and view transaction history for that account
-        String email = getEmail();
-        System.out.println(email); // placeholder
     }
 
     private static void menuSpendingLimit() {
@@ -212,6 +212,8 @@ public class Menu {
                         expense[Data.INDEX_ENTERTAINMENT],
                         expense[Data.INDEX_TRANSPORTATION],
                         expense[Data.INDEX_OTHER]);
+//                        expense[Data.INDEX_TOTAL_EXPENSES],
+//                        expense[Data.INDEX_TOTAL_INCOME]);
             }
         }
     }
