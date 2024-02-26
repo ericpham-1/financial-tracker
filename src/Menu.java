@@ -177,7 +177,35 @@ public class Menu {
     }
 
     private static void menuCurrentBalance() {
-        // Enter email and view current balance for that account
+        String email = getEmail();
+
+        // Calculate total expenses
+        int totalExpenses = 0;
+        ArrayList<Object[]> expenseList = Data.expenses.getOrDefault(email, new ArrayList<>());
+        for (Object[] expense : expenseList) {
+            int foodExpenses = (int) expense[Data.INDEX_FOOD];
+            int rentExpenses = (int) expense[Data.INDEX_RENT];
+            int entertainmentExpenses = (int) expense[Data.INDEX_ENTERTAINMENT];
+            int transportationExpenses = (int) expense[Data.INDEX_TRANSPORTATION];
+            int otherExpenses = (int) expense[Data.INDEX_OTHER];
+            totalExpenses += foodExpenses + rentExpenses + entertainmentExpenses + transportationExpenses + otherExpenses;
+            System.out.println(totalExpenses);
+        }
+
+        // Calculate total income
+        int totalIncome = 0;
+        ArrayList<Object[]> incomeList = Data.incomes.getOrDefault(email, new ArrayList<>());
+        for (Object[] income : incomeList) {
+            int incomeAmount = (int) income[Data.INDEX_INCOME_AMOUNT];
+            totalIncome += incomeAmount;
+            System.out.println(totalIncome);
+        }
+
+        // Calculate current balance
+        int currentBalance = totalIncome - totalExpenses;
+
+        // Print current balance
+        System.out.println("Current Balance for " + email + ": $" + currentBalance);
     }
 
     private static void menuTransactionHistory() {

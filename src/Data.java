@@ -5,8 +5,8 @@ import java.time.LocalDateTime;
 
 public class Data {
     // creating an empty arraylist
-    static final HashMap<String, ArrayList<Object[]>> expenses = new HashMap<>();
-    private static final HashMap<String, ArrayList<Object[]>> incomes = new HashMap<>();
+    public static final HashMap<String, ArrayList<Object[]>> expenses = new HashMap<>();
+    public static final HashMap<String, ArrayList<Object[]>> incomes = new HashMap<>();
 
     // hashset for duplicate email checking
     private static final HashSet<String> emails = new HashSet<>();
