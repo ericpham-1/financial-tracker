@@ -5,7 +5,7 @@ import java.time.LocalDateTime;
 
 public class Data {
     // creating an empty arraylist
-    private static final HashMap<String, ArrayList<Object[]>> expenses = new HashMap<>();
+    static final HashMap<String, ArrayList<Object[]>> expenses = new HashMap<>();
     private static final HashMap<String, ArrayList<Object[]>> incomes = new HashMap<>();
 
     // hashset for duplicate email checking
@@ -88,10 +88,9 @@ public class Data {
     public static void storeIncome(String name, String email, int incomeAmount) {
         // Add email to the set of unique emails
         emails.add(email);
+    }
 
-
-    public static ArrayList<Object[]> getAccountSummary(){
+    public static HashMap<String, ArrayList<Object[]>> getAccountSummary () {
         return expenses;
     }
-    //
 }
