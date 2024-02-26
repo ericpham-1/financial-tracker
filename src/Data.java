@@ -88,6 +88,24 @@ public class Data {
     public static void storeIncome(String name, String email, int incomeAmount) {
         // Add email to the set of unique emails
         emails.add(email);
+
+        // Create an income array
+        Object[] income = new Object[4];
+        income[INDEX_NAME_INCOME] = name;
+        income[INDEX_EMAIL_INCOME] = email;
+        income[INDEX_INCOME_AMOUNT] = incomeAmount;
+        income[INDEX_INCOME_TIMESTAMP] = LocalDateTime.now();
+
+        // Check if the email already exists in the incomes map
+        if (incomes.containsKey(email)) {
+            // Update existing incomes entry
+            incomes.get(email).add(income);
+        } else {
+            // Create a new entry for the email in the incomes map
+            ArrayList<Object[]> incomeList = new ArrayList<>();
+            incomeList.add(income);
+            incomes.put(email, incomeList);
+        }
     }
 
     public static HashMap<String, ArrayList<Object[]>> getAccountSummary () {
