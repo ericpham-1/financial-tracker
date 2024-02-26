@@ -1,4 +1,6 @@
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.Objects;
 
 public class Data {
@@ -6,6 +8,8 @@ public class Data {
     private static final ArrayList<Object[]> expenses = new ArrayList<>();
     private static final ArrayList<Object[]> incomes = new ArrayList<>();
 
+    // Make a hashset for emails to check if the email already exists
+    private static final HashSet<String> emails = new HashSet<>();
     // Magic numbers for expense indices (constants with no meaning/assigned value)
     public static final int INDEX_NAME = 0;
     public static final int INDEX_EMAIL = 1;
@@ -16,21 +20,25 @@ public class Data {
     public static final int INDEX_OTHER = 6;
     public static final int INDEX_WITHDRAW = 7;
 
-    public static void storeExpenses(String name, String email, int foodExpenses, int rentExpenses, int entertainmentExpenses, int transportationExpenses, int otherExpenses) {
+    public static boolean storeExpenses(String name, String email, int foodExpenses, int rentExpenses, int entertainmentExpenses, int transportationExpenses, int otherExpenses) {
         // Store the expenses
-        Object[] expense = new Object[8];
-        expense[INDEX_NAME] = name;
-        expense[INDEX_EMAIL] = email;
-        expense[INDEX_FOOD] = foodExpenses;
-        expense[INDEX_RENT] = rentExpenses;
-        expense[INDEX_ENTERTAINMENT] = entertainmentExpenses;
-        expense[INDEX_TRANSPORTATION] = transportationExpenses;
-        expense[INDEX_OTHER] = otherExpenses;
-        expense[INDEX_WITHDRAW] = false;
-        expenses.add(expense);
+        if (!checkExistsEmail(email)) {
+            Object[] expense = new Object[8];
+            expense[INDEX_NAME] = name;
+            expense[INDEX_EMAIL] = email;
+            expense[INDEX_FOOD] = foodExpenses;
+            expense[INDEX_RENT] = rentExpenses;
+            expense[INDEX_ENTERTAINMENT] = entertainmentExpenses;
+            expense[INDEX_TRANSPORTATION] = transportationExpenses;
+            expense[INDEX_OTHER] = otherExpenses;
+            expense[INDEX_WITHDRAW] = false;
+            expenses.add(expense);
+            emails.add(email);
+        }
+        return true;
     }
 
-    // Magic numbers for income indices
+    // No Magic numbers for income indices
     public static final int INDEX_NAME_INCOME = 0;
     public static final int INDEX_EMAIL_INCOME = 1;
     public static final int INDEX_INCOME_AMOUNT = 2;
@@ -44,4 +52,11 @@ public class Data {
         incomes.add(income);
     }
 
+    public static boolean checkExistsEmail(String email) {
+        return emails.contains(email);
+    }
+
+    public static ArrayList<Object[]> getAccountSummary(){
+        return expenses;
+    }
 }
