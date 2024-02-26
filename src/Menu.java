@@ -205,5 +205,6 @@ public class Menu {
                     expense[Data.INDEX_ENTERTAINMENT], expense[Data.INDEX_TRANSPORTATION], expense[Data.INDEX_OTHER]);
         }
     }
+    //
 
 }
