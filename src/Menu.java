@@ -1,6 +1,4 @@
 import java.util.ArrayList;
-import java.util.Date;
-import java.util.Objects;
 import java.util.Scanner;
 
 public class Menu {
@@ -73,26 +71,22 @@ public class Menu {
     }
 
     private static void menuAddExpense() {
-        boolean success;
-        do {
-            System.out.println("Enter information about an expense:");
-            String name = getName();
-            String email = getEmail();
-            int foodExpenses = getFood();
-            int rentExpenses = getRent();
-            int entertainmentExpenses = getEntertainment();
-            int transportationExpenses = getTransportation();
-            int otherExpenses = getOthers();
-            success = Data.storeExpenses(name, email, foodExpenses, rentExpenses, entertainmentExpenses, transportationExpenses, otherExpenses);
-            if (!success) {
-                System.out.println("Account already made!\nTry again.");
-            }
-        } while (!success);
-        System.out.println("Expense stored successfully!");
-
+        boolean emailExists;
+        System.out.println("Enter information about an expense:");
+        String name = getName();
+        String email = getEmail();
+        int foodExpenses = getFood();
+        int rentExpenses = getRent();
+        int entertainmentExpenses = getEntertainment();
+        int transportationExpenses = getTransportation();
+        int otherExpenses = getOthers();
+        emailExists = Data.storeExpenses(name, email, foodExpenses, rentExpenses, entertainmentExpenses, transportationExpenses, otherExpenses);
+        if (!emailExists) {
+            System.out.println("Expense stored successfully.");
+        } else {
+            System.out.println("This account already exists. Please use a different email.");
+        }
     }
-
-
 
     // Function to enter a name
     private static String getName() {
@@ -107,12 +101,12 @@ public class Menu {
 
     // Function to enter an email
     public static String getEmail() {
-        String name;
+        String email;
         do {
             System.out.println("Enter an @ucalgary.ca email address: ");
-            name = scanner.nextLine().trim();
-        } while(!name.endsWith("@ucalgary.ca"));
-        return name;
+            email = scanner.nextLine().trim();
+        } while(!email.endsWith("@ucalgary.ca"));
+        return email;
     }
 
     // Function to get food expenses
@@ -164,7 +158,7 @@ public class Menu {
     }
 
     private static void menuAddIncome() {
-        System.out.println("Enter information about income:");
+        System.out.println("Enter information about income: ");
         String name = getName();
         String email = getEmail();
         int incomeAmount = getIncomeAmount();
@@ -175,7 +169,7 @@ public class Menu {
     private static int getIncomeAmount() {
         String income;
         do {
-            System.out.println("Enter the total income amount:");
+            System.out.println("Enter the total income amount: ");
             income = scanner.nextLine().trim();
         } while (income.isEmpty());
         // Parsing for integers
@@ -213,6 +207,3 @@ public class Menu {
     }
 
 }
-
-
-

@@ -1,16 +1,15 @@
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashSet;
-import java.util.Objects;
 
 public class Data {
     // creating an empty arraylist
     private static final ArrayList<Object[]> expenses = new ArrayList<>();
     private static final ArrayList<Object[]> incomes = new ArrayList<>();
 
-    // Make a hashset for emails to check if the email already exists
+    // hashset for duplicate email checking
     private static final HashSet<String> emails = new HashSet<>();
-    // Magic numbers for expense indices (constants with no meaning/assigned value)
+
+    // Variables for expense indices (constants with no meaning/assigned value)
     public static final int INDEX_NAME = 0;
     public static final int INDEX_EMAIL = 1;
     public static final int INDEX_FOOD = 2;
@@ -21,8 +20,8 @@ public class Data {
     public static final int INDEX_WITHDRAW = 7;
 
     public static boolean storeExpenses(String name, String email, int foodExpenses, int rentExpenses, int entertainmentExpenses, int transportationExpenses, int otherExpenses) {
-        // Store the expenses
-        if (!checkExistsEmail(email)) {
+        // Checking if expenses are stored in the email given by the user
+        if (checkExistEmails(email)) {
             Object[] expense = new Object[8];
             expense[INDEX_NAME] = name;
             expense[INDEX_EMAIL] = email;
@@ -33,12 +32,24 @@ public class Data {
             expense[INDEX_OTHER] = otherExpenses;
             expense[INDEX_WITHDRAW] = false;
             expenses.add(expense);
-            emails.add(email);
+            return true;
+        } else {
+            return false;
         }
-        return true;
     }
 
-    // No Magic numbers for income indices
+    // to check for duplicate emails
+    private static boolean checkExistEmails(String email) {
+        boolean result = emails.contains(email);
+        // adding the email to the email list if it's not contained in the set already
+        if (!result) {
+            emails.add(email);
+        }
+        return result;
+    }
+
+
+    // Variables for income indices
     public static final int INDEX_NAME_INCOME = 0;
     public static final int INDEX_EMAIL_INCOME = 1;
     public static final int INDEX_INCOME_AMOUNT = 2;
@@ -52,9 +63,6 @@ public class Data {
         incomes.add(income);
     }
 
-    public static boolean checkExistsEmail(String email) {
-        return emails.contains(email);
-    }
 
     public static ArrayList<Object[]> getAccountSummary(){
         return expenses;
