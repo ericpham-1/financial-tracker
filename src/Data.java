@@ -1,3 +1,11 @@
+/**
+ * CPSC 233 W24 Group Project Data.java
+ * Menu for the Finance Tracker
+ * @author Eric Pham, May Liu, Sam Bergeron Belton
+ * @email eric.pham1@ucalgary.ca, may.liu1@ucalgary.ca, sam.bergeronbelton@ucalgary.ca
+ * @version 1.0
+ */
+
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.HashMap;

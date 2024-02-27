@@ -153,7 +153,7 @@ public class Menu {
     }
 
     /**
-     * Prompts the user to enter a Food expense entry and returns the integer input
+     * Prompts the user to enter a Food expense entry and returns the double input
      * @return An integer representing the Food expense
      */
     private static double getFood() {
@@ -166,7 +166,7 @@ public class Menu {
     }
 
     /**
-     * Prompts the user to enter a Rent expense entry and returns the integer input
+     * Prompts the user to enter a Rent expense entry and returns the double input
      * @return An integer representing the Rent expense
      */
     private static double getRent() {
@@ -179,7 +179,7 @@ public class Menu {
     }
 
     /**
-     * Prompts the user to enter an Entertainment expense entry and returns the integer input
+     * Prompts the user to enter an Entertainment expense entry and returns the double input
      * @return An integer representing the Entertainment expense
      */
     private static double getEntertainment() {
@@ -192,7 +192,7 @@ public class Menu {
     }
 
     /**
-     * Prompts the user to enter a Transportation expense entry and returns the integer input
+     * Prompts the user to enter a Transportation expense entry and returns the double input
      * @return An integer representing the Transportation expense
      */
     private static double getTransportation() {
@@ -206,7 +206,7 @@ public class Menu {
 
 
     /**
-     * Prompts the user to enter an Other expense entry and returns the integer input
+     * Prompts the user to enter an Other expense entry and returns the double input
      * @return An integer representing the Other expense
      */
     private static double getOthers() {
@@ -232,7 +232,7 @@ public class Menu {
     }
 
     /**
-     * Prompts user to enter an income amount and returns the integer input
+     * Prompts user to enter an income amount and returns the double input
      * @return An integer representing the income amount
      */
     private static int getIncomeAmount() {
