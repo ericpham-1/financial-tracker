@@ -1,3 +1,10 @@
+/**
+ * CPSC 233 W24 Group Project Menu.java
+ * Menu for the Finance Tracker
+ * @author Eric Pham, May Liu, Sam Bergeron Belton
+ * @email eric.pham1@ucalgary.ca, may.liu1@ucalgary.ca, sam.bergeronbelton@ucalgary.ca
+ * @version 1.0
+ */
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -10,8 +17,9 @@ public class Menu {
         options.add("Add income");
         options.add("View current balance");
         options.add("View average spending by category");
-        options.add("View total spending by category");
+        options.add("View total spending breakdown");
         options.add("View account summary");
+        options.add("Analyze account");
 
     }
 
@@ -57,6 +65,7 @@ public class Menu {
                 case 4 -> menuAverageSpending();
                 case 5 -> menuTotalSpending();
                 case 6 -> menuViewAccountSummary();
+                case 7 -> menuAccountAnalysis();
                 default -> System.out.printf("Option %d not recognized%n", option);  // if the user inputs something that is not recognized
             }
             System.out.println("Press Enter key again to continue...");
@@ -68,6 +77,10 @@ public class Menu {
         System.out.printf("Thanks for using this program.%nBye!%n");
     }
 
+    /**
+     * Displays the total amount of expenses for each category (Food, Rent, Entertainment, Transportation, Other)
+     * based on the user's input email
+     */
     private static void menuTotalSpending() {
         String email = getEmail();
 
@@ -91,6 +104,10 @@ public class Menu {
     private static void menuAverageSpending() {
     }
 
+    /**
+     * Adds an expense entry to the data storage
+     * Asks the user details such as name, email, and expense amounts for different categories
+     */
     private static void menuAddExpense() {
         boolean emailExists;
         System.out.println("Enter information about an expense:");
@@ -107,7 +124,10 @@ public class Menu {
         }
     }
 
-    // Function to enter a name
+    /**
+     * Prompts user to enter a name and returns the input
+     * @return a String representing the name
+     */
     private static String getName() {
         String name;
         // Ensuring name is not empty
@@ -118,7 +138,10 @@ public class Menu {
         return name;
     }
 
-    // Function to enter an email
+    /**
+     * Prompts the user to enter an email address that must end with "@ucalgary.ca" and returns the input
+     * @return a String representing a valid email address
+     */
     public static String getEmail() {
         String email;
         do {
@@ -128,7 +151,10 @@ public class Menu {
         return email;
     }
 
-    // Function to get food expenses
+    /**
+     * Prompts the user to enter a Food expense entry and returns the integer input
+     * @return An integer representing the Food expense
+     */
     private static int getFood() {
         String food;
         do {
@@ -139,6 +165,10 @@ public class Menu {
         return Integer.parseInt(food);
     }
 
+    /**
+     * Prompts the user to enter a Rent expense entry and returns the integer input
+     * @return An integer representing the Rent expense
+     */
     private static int getRent() {
         String rent;
         do {
@@ -149,6 +179,10 @@ public class Menu {
         return Integer.parseInt(rent);
     }
 
+    /**
+     * Prompts the user to enter an Entertainment expense entry and returns the integer input
+     * @return An integer representing the Entertainment expense
+     */
     private static int getEntertainment() {
         String entertainment;
         do {
@@ -158,6 +192,10 @@ public class Menu {
         return Integer.parseInt(entertainment);
     }
 
+    /**
+     * Prompts the user to enter a Transportation expense entry and returns the integer input
+     * @return An integer representing the Transportation expense
+     */
     private static int getTransportation() {
         String transportation;
         do {
@@ -167,6 +205,10 @@ public class Menu {
         return Integer.parseInt(transportation);
     }
 
+    /**
+     * Prompts the user to enter an Other expense entry and returns the integer input
+     * @return An integer representing the Other expense
+     */
     private static int getOthers() {
         String others;
         do {
@@ -176,6 +218,10 @@ public class Menu {
         return Integer.parseInt(others);
     }
 
+    /**
+     * Adds an income entry to the data storage
+     * Asks the user details such as name, email and income amount
+     */
     private static void menuAddIncome() {
         System.out.println("Enter information about income: ");
         String name = getName();
@@ -187,6 +233,10 @@ public class Menu {
         System.out.println("Income stored successfully.");
     }
 
+    /**
+     * Prompts user to enter an income amount and returns the integer input
+     * @return An integer representing the income amount
+     */
     private static int getIncomeAmount() {
         String income;
         do {
@@ -197,6 +247,11 @@ public class Menu {
         return Integer.parseInt(income);
     }
 
+    /**
+     * Displays the current balance of the user by calculating the total expenses and total income,
+     * then subtracting total income by total expenses
+     * Prompts the user to enter an email address to identify the account
+      */
     private static void menuCurrentBalance() {
         String email = getEmail();
 
@@ -213,6 +268,11 @@ public class Menu {
         System.out.println("Current Balance for " + email + ": $" + currentBalance);
     }
 
+    /**
+     * Calculates the total expenses from the user
+     * @param email email address to identify the user account
+     * @return The total expenses for the user
+     */
     private static int getTotalExpenses(String email) {
         int totalExpenses = 0;
         ArrayList<Object[]> expenseList = Data.expenses.getOrDefault(email, new ArrayList<>());
@@ -227,6 +287,11 @@ public class Menu {
         return totalExpenses;
     }
 
+    /**
+     * Calculates the total income from the user
+     * @param email email address to identify the user account
+     * @return The total income for the user
+     */
     private static int getTotalIncome(String email) {
         int totalIncome = 0;
         ArrayList<Object[]> incomeList = Data.incomes.getOrDefault(email, new ArrayList<>());
@@ -236,6 +301,11 @@ public class Menu {
         }
         return totalIncome;
     }
+
+    /**
+     * Displays a table representing a summary of user accounts, showing names, email addresses, expenses by category,
+     * total income and total expenses
+     */
     private static void menuViewAccountSummary() {
         System.out.println(ACCOUNT_HEADER);
         System.out.println(ACCOUNT_SEP);
@@ -252,6 +322,37 @@ public class Menu {
                         expense[Data.INDEX_OTHER],
                         expense[Data.INDEX_INCOME_AMOUNT]);
             }
+        }
+    }
+
+    /**
+     * Analyzes the user's financial status based on current balance
+     * Prints a message indicating the user's financial situation, such as being in debt, having a low balance, or being rich
+     */
+    private static void menuAccountAnalysis() {
+        String email = getEmail();
+
+        // Calculate total expenses
+        int totalExpenses = getTotalExpenses(email);
+
+        // Calculate total income
+        int totalIncome = getTotalIncome(email);
+
+        // Calculate current balance
+        int currentBalance = totalIncome - totalExpenses;
+
+        // Print current balance
+        System.out.println("Current Balance: $" + currentBalance);
+
+        // Print message based on balance range
+        if (currentBalance <= 0) {
+            System.out.println("You are in debt.");
+        } else if (currentBalance <= 50) {
+            System.out.println("Low balance.");
+        } else if (currentBalance <= 1000) {
+            System.out.println("Balance is healthy.");
+        } else {
+            System.out.println("You are rich!");
         }
     }
 }
