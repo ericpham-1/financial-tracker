@@ -76,23 +76,41 @@ class DataTest {
     // -------------------------------------------------------------------------------------
 
     @Test
-    void calculateTotalByCategory1() {
+    void calculateSpendingBreakdown1() {
+        // test case 1: display proper expense for one category
+        String testEmail = "bobjohn@ucalgary.ca";
+        String testCategory = "FOOD";
+
+        Data.storeExpenses("Bob John", testEmail, 200,0,0,0,0);
+        double actual = Data.calculateSpendingBreakdown(testEmail, testCategory);
+        double expected = 200;
+
+        assertEquals(expected, actual);
     }
 
     @Test
-    void calculateTotalByCategory2() {
+    void calculateSpendingBreakdown2() {
+        // test case 2: display proper expense for all categories
+        String testEmail = "sam@ucalgary.ca";
+
+        Data.storeExpenses("Samuel", testEmail, 200,300,400,500,600);
+
+        assertEquals(200, Data.calculateSpendingBreakdown(testEmail, "FOOD"));
+        assertEquals(300, Data.calculateSpendingBreakdown(testEmail, "RENT"));
+        assertEquals(400, Data.calculateSpendingBreakdown(testEmail, "ENTERTAINMENT"));
+        assertEquals(500, Data.calculateSpendingBreakdown(testEmail, "TRANSPORTATION"));
+        assertEquals(600, Data.calculateSpendingBreakdown(testEmail, "OTHER"));
+
     }
 
     @Test
-    void calculateTotalByCategory3() {
-    }
+    void calculateSpendingBreakdown3() {
+        // test case 3: display proper amount if there are no expenses in categories
+        String testEmail = "may@ucalgary.ca";
 
-    @Test
-    void calculateTotalByCategory4() {
-    }
+        Data.storeExpenses("Samuel", testEmail, 0,0,0,0,0);
 
-    @Test
-    void calculateTotalByCategory5() {
+        assertEquals(0, Data.calculateSpendingBreakdown(testEmail, "RENT"));
     }
 
 }
