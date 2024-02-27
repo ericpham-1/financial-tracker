@@ -12,6 +12,7 @@ public class Menu {
         options.add("View average spending by category");
         options.add("View total spending by category");
         options.add("View account summary");
+        options.add("Analyze account");
 
     }
 
@@ -57,6 +58,7 @@ public class Menu {
                 case 4 -> menuAverageSpending();
                 case 5 -> menuTotalSpending();
                 case 6 -> menuViewAccountSummary();
+                case 7 -> menuAccountAnalysis();
                 default -> System.out.printf("Option %d not recognized%n", option);  // if the user inputs something that is not recognized
             }
             System.out.println("Press Enter key again to continue...");
@@ -234,6 +236,7 @@ public class Menu {
         }
         return totalIncome;
     }
+
     private static void menuViewAccountSummary() {
         System.out.println(ACCOUNT_HEADER);
         System.out.println(ACCOUNT_SEP);
@@ -252,6 +255,33 @@ public class Menu {
                         expense[Data.INDEX_TOTAL_EXPENSE]);
 
             }
+        }
+    }
+
+    private static void menuAccountAnalysis() {
+        String email = getEmail();
+
+        // Calculate total expenses
+        int totalExpenses = getTotalExpenses(email);
+
+        // Calculate total income
+        int totalIncome = getTotalIncome(email);
+
+        // Calculate current balance
+        int currentBalance = totalIncome - totalExpenses;
+
+        // Print current balance
+        System.out.println("Current Balance: $" + currentBalance);
+
+        // Print message based on balance range
+        if (currentBalance <= 0) {
+            System.out.println("You are in debt.");
+        } else if (currentBalance <= 100) {
+            System.out.println("Low balance.");
+        } else if (currentBalance <= 500) {
+            System.out.println("Balance is healthy.");
+        } else {
+            System.out.println("You are rich!");
         }
     }
 }
