@@ -75,28 +75,6 @@ class DataTest {
 
     // -------------------------------------------------------------------------------------
 
-    @org.junit.jupiter.api.Test
-    void getAccountSummary1() {
-    }
-
-    @org.junit.jupiter.api.Test
-    void getAccountSummary2() {
-    }
-
-    @org.junit.jupiter.api.Test
-    void getAccountSummary3() {
-    }
-
-    @org.junit.jupiter.api.Test
-    void getAccountSummary4() {
-    }
-
-    @org.junit.jupiter.api.Test
-    void getAccountSummary5() {
-    }
-
-    // -------------------------------------------------------------------------------------
-
     @Test
     void calculateTotalByCategory1() {
     }
