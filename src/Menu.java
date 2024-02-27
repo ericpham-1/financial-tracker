@@ -386,24 +386,31 @@ public class Menu {
         }
     }
 
+    /**
+     * Displays the average spending for each category based on the user's email.
+     */
     private static void menuAverageSpendingByCategory() {
         String email = getEmail();
 
         // Check if email exits in expenses
         if (Data.expenses.containsKey(email)) {
+            // Calculate total spending for each category
             double totalFood = Data.calculateSpendingBreakdown(email, "FOOD");
             double totalRent = Data.calculateSpendingBreakdown(email, "RENT");
             double totalEntertainment = Data.calculateSpendingBreakdown(email, "ENTERTAINMENT");
             double totalTransportation = Data.calculateSpendingBreakdown(email, "TRANSPORTATION");
             double totalOther = Data.calculateSpendingBreakdown(email, "OTHER");
 
-            int numEntries = Data.expenses.get(email).size(); // Get the number of entries for this email
+            // Get the number of entries for this email
+            int numEntries = Data.expenses.get(email).size();
 
+            // Print average spending for each category
             System.out.printf("Average Spending for %s:%n", email);
             System.out.printf("Food: $%.2f%nRent: $%.2f%nEntertainment: $%.2f%nTransportation: $%.2f%nOther: $%.2f%n",
                     totalFood / numEntries, totalRent / numEntries, totalEntertainment / numEntries,
                     totalTransportation / numEntries, totalOther / numEntries);
         } else {
+            // If no expenses were found
             System.out.println("No expenses were found for that email...");
         }
     }
