@@ -10,7 +10,9 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Menu {
+    // Scanner for user input
     private static final Scanner scanner = new Scanner(System.in);
+    // ArrayList of menu options
     private static final ArrayList<String> options = new ArrayList<>();
     static {
         options.add("Exit");
@@ -24,11 +26,13 @@ public class Menu {
 
     }
 
+    // Message at the beginning of menu
     private static String optMessage = """
             Store and access monthly/weekly expenses
             \tMenu Options
             """;
 
+    // Building the menu message
     static {
         StringBuilder sb = new StringBuilder();
         sb.append(optMessage);
@@ -37,12 +41,15 @@ public class Menu {
         }
         optMessage = sb.toString();
     }
-    // Used in menuViewAccountSummary
-//    private static final String SUMMARY_FORMAT = "%-20s\t%-20s%n\t%-6s\t%-6s\t%-13s\t%-9s\t%-6s\t";
+
+    // Formatting for menuViewAccountSummary
     private static final String SUMMARY_FORMAT = "%-20s %-20s %10s %10s %15s %15s %10s%n";
 
+    // Header for menuViewAccountSummary
     private static final String ACCOUNT_HEADER = String.format("%-20s %-20s %10s %10s %15s %15s %10s%n", "NAME", "EMAIL", "FOOD", "RENT",
             "ENTERTAINMENT", "TRANSPORT", "OTHER");
+
+    // Separator for menuViewAccountSummary
     private static String ACCOUNT_SEP = "";
     static {
         for (int i = 0; i < ACCOUNT_HEADER.length(); i ++) {
@@ -51,30 +58,38 @@ public class Menu {
     }
 
     public static void menuLoop() {
+        // Print menu options
         System.out.println(optMessage);
+        // Read user's choice from input
         String choice = scanner.nextLine();
         int option = Integer.parseInt(choice);
+        // Continue displaying the menu until user chooses to exit
         while (option != 0) {
+            // Check if option is within valid range
             if (option > 0 && option < options.size()) {
                 System.out.println("Press Enter key to continue...");
                 scanner.nextLine();
             }
+            // Execute the selected menu option
             switch (option) {
                 case 1 -> menuAddExpense();
                 case 2 -> menuAddIncome();
                 case 3 -> menuCurrentBalance();
-                case 4 -> menuAverageSpending();
-                case 5 -> menuTotalSpending();
-                case 6 -> menuViewAccountSummary();
-                case 7 -> menuAccountAnalysis();
+                case 4 -> menuTotalSpending();
+                case 5 -> menuViewAccountSummary();
+                case 6 -> menuAccountAnalysis();
                 default -> System.out.printf("Option %d not recognized%n", option);  // if the user inputs something that is not recognized
             }
+            // Prompt the user to press enter to continue
             System.out.println("Press Enter key again to continue...");
             scanner.nextLine();
             System.out.println(optMessage);
-             choice = scanner.nextLine();
-             option = Integer.parseInt(choice);
+
+            // Read user's choice for the next iteration
+            choice = scanner.nextLine();
+            option = Integer.parseInt(choice);
         }
+        // Goodbye message
         System.out.printf("Thanks for using this program.%nBye!%n");
     }
 
@@ -83,26 +98,26 @@ public class Menu {
      * based on the user's input email
      */
     private static void menuTotalSpending() {
+        // Get user email
         String email = getEmail();
 
         // Check if email exits in expenses
         if (Data.expenses.containsKey(email)) {
+            // Calculate total expenses for each category
             int totalFood = Data.calculateTotalByCategory(email, "FOOD");
             int totalRent = Data.calculateTotalByCategory(email, "RENT");
             int totalEntertainment = Data.calculateTotalByCategory(email, "ENTERTAINMENT");
             int totalTransportation = Data.calculateTotalByCategory(email, "TRANSPORTATION");
             int totalOther = Data.calculateTotalByCategory(email, "OTHER");
-
+            // Display total expenses for each category
             System.out.printf("Total Expenses for %s:%n", email);
             System.out.printf("Food: $%d%nRent: $%d%nEntertainment: $%d%nTransportation: $%d%nOther: $%d%n",
                     totalFood, totalRent, totalEntertainment, totalTransportation, totalOther);
         }
         else {
+            // If no expenses are found
             System.out.println("No expenses were found for that email...");
         }
-    }
-
-    private static void menuAverageSpending() {
     }
 
     /**
@@ -111,7 +126,9 @@ public class Menu {
      */
     private static void menuAddExpense() {
         boolean emailExists;
+        // Prompt user to enter info
         System.out.println("Enter information about an expense:");
+        // Get user inputs for name, email, and each category of expenses
         String name = getName();
         String email = getEmail();
         double foodExpenses = getFood();
@@ -119,7 +136,9 @@ public class Menu {
         double entertainmentExpenses = getEntertainment();
         double transportationExpenses = getTransportation();
         double otherExpenses = getOthers();
+        // Store expenses and check if email already exists
         emailExists = Data.storeExpenses(name, email, foodExpenses, rentExpenses, entertainmentExpenses, transportationExpenses, otherExpenses);
+        // Confirm that expense was stored successfully
         if (!emailExists) {
             System.out.println("Expense stored successfully.");
         }
@@ -148,6 +167,7 @@ public class Menu {
         do {
             System.out.println("Enter an @ucalgary.ca email address: ");
             email = scanner.nextLine().trim();
+            // Make sure it's a ucalgary email
         } while(!email.endsWith("@ucalgary.ca"));
         return email;
     }
@@ -174,7 +194,7 @@ public class Menu {
         do {
             System.out.println("Enter your rent expenses: ");
             rent = Double.parseDouble(scanner.nextLine().trim());
-        } while (rent <= 0);
+        } while (rent <= 0); // Ensure input is positive
         return rent;
     }
 
@@ -187,7 +207,7 @@ public class Menu {
         do {
             System.out.println("Enter your entertainment expenses: ");
             entertainment = Double.parseDouble(scanner.nextLine().trim());
-        } while (entertainment <= 0);
+        } while (entertainment <= 0); // Ensure input is positive
         return entertainment;
     }
 
@@ -200,10 +220,9 @@ public class Menu {
         do {
             System.out.println("Enter your transportation expenses: ");
             transportation = Double.parseDouble(scanner.nextLine().trim());
-        } while (transportation <= 0);
+        } while (transportation <= 0); // Ensure input is positive
         return transportation;
     }
-
 
     /**
      * Prompts the user to enter an Other expense entry and returns the double input
@@ -214,7 +233,7 @@ public class Menu {
         do {
             System.out.println("Enter all other expenses: ");
             others = Double.parseDouble(scanner.nextLine().trim());
-        } while (others <= 0);
+        } while (others <= 0); // Ensure input is positive
         return others;
     }
 
@@ -235,14 +254,13 @@ public class Menu {
      * Prompts user to enter an income amount and returns the double input
      * @return An integer representing the income amount
      */
-    private static int getIncomeAmount() {
-        String income;
+    private static double getIncomeAmount() {
+        double income;
         do {
             System.out.println("Enter the total income amount: ");
-            income = scanner.nextLine().trim();
-        } while (income.isEmpty());
-        // Parsing for integers
-        return Integer.parseInt(income);
+            income = Double.parseDouble(scanner.nextLine().trim());
+        } while (income <= 0); // Ensures the input is positive
+        return income;
     }
 
     /**
@@ -272,16 +290,22 @@ public class Menu {
      * @return The total expenses for the user
      */
     private static double getTotalExpenses(String email) {
+        // Initialize total expenses
         double totalExpenses = 0;
+        // Retrieve the arrayList of expenses for the given email
         ArrayList<Object[]> expenseList = Data.expenses.getOrDefault(email, new ArrayList<>());
+        // Iterate through the expense entries and sum them by category
         for (Object[] expense : expenseList) {
+            // Extract each expense entry
             double foodExpenses = (double) expense[Data.INDEX_FOOD];
             double rentExpenses = (double) expense[Data.INDEX_RENT];
             double entertainmentExpenses = (double) expense[Data.INDEX_ENTERTAINMENT];
             double transportationExpenses = (double) expense[Data.INDEX_TRANSPORTATION];
             double otherExpenses = (double) expense[Data.INDEX_OTHER];
+            // Add the expenses from all categories
             totalExpenses += foodExpenses + rentExpenses + entertainmentExpenses + transportationExpenses + otherExpenses;
         }
+        // Return total expenses
         return totalExpenses;
     }
 
@@ -291,12 +315,17 @@ public class Menu {
      * @return The total income for the user
      */
     private static double getTotalIncome(String email) {
+        // Initialize total income to 0
         double totalIncome = 0;
+        // Retrieve the arrayList of incomes for the given email
         ArrayList<Object[]> incomeList = Data.incomes.getOrDefault(email, new ArrayList<>());
+        // Iterate through the income entries and sum them
         for (Object[] income : incomeList) {
             double incomeAmount = (double) income[Data.INDEX_INCOME_AMOUNT];
+            // Add the income entries together
             totalIncome += incomeAmount;
         }
+        // Return total income
         return totalIncome;
     }
 
@@ -305,11 +334,16 @@ public class Menu {
      * total income and total expenses
      */
     private static void menuViewAccountSummary() {
+        // Print account header with column names
         System.out.println(ACCOUNT_HEADER);
+        // Print separator line between header and data rows
         System.out.println(ACCOUNT_SEP);
 
+        // Iterate through each list of expenses for each user
         for (ArrayList<Object[]> expenseList : Data.expenses.values()) {
+            // Iterate through each expense entry in the list
             for (Object[] expense : expenseList) {
+                // Print the summary format with data from the expense entry
                 System.out.printf(SUMMARY_FORMAT,
                         expense[Data.INDEX_NAME],
                         expense[Data.INDEX_EMAIL],
