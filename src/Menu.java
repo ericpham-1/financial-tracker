@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+import java.util.Scanner;
 /**
  * CPSC 233 W24 Group Project Menu.java
  * Menu for the Finance Tracker
@@ -5,9 +7,6 @@
  * @email eric.pham1@ucalgary.ca, may.liu1@ucalgary.ca, sam.bergeronbelton@ucalgary.ca
  * @version 1.0
  */
-
-import java.util.ArrayList;
-import java.util.Scanner;
 
 public class Menu {
     // Scanner for user input
@@ -75,7 +74,7 @@ public class Menu {
                 case 1 -> menuAddExpense();
                 case 2 -> menuAddIncome();
                 case 3 -> menuCurrentBalance();
-                case 4 -> menuTotalSpending();
+                case 4 -> menuSpendingBreakdown();
                 case 5 -> menuViewAccountSummary();
                 case 6 -> menuAccountAnalysis();
                 default -> System.out.printf("Option %d not recognized%n", option);  // if the user inputs something that is not recognized
@@ -97,19 +96,17 @@ public class Menu {
      * Displays the total amount of expenses for each category (Food, Rent, Entertainment, Transportation, Other)
      * based on the user's input email
      */
-    private static void menuTotalSpending() {
-        // Get user email
+    private static void menuSpendingBreakdown() {
         String email = getEmail();
 
         // Check if email exits in expenses
         if (Data.expenses.containsKey(email)) {
-            // Calculate total expenses for each category
-            int totalFood = Data.calculateTotalByCategory(email, "FOOD");
-            int totalRent = Data.calculateTotalByCategory(email, "RENT");
-            int totalEntertainment = Data.calculateTotalByCategory(email, "ENTERTAINMENT");
-            int totalTransportation = Data.calculateTotalByCategory(email, "TRANSPORTATION");
-            int totalOther = Data.calculateTotalByCategory(email, "OTHER");
-            // Display total expenses for each category
+            int totalFood = Data.calculateSpendingBreakdown(email, "FOOD");
+            int totalRent = Data.calculateSpendingBreakdown(email, "RENT");
+            int totalEntertainment = Data.calculateSpendingBreakdown(email, "ENTERTAINMENT");
+            int totalTransportation = Data.calculateSpendingBreakdown(email, "TRANSPORTATION");
+            int totalOther = Data.calculateSpendingBreakdown(email, "OTHER");
+
             System.out.printf("Total Expenses for %s:%n", email);
             System.out.printf("Food: $%d%nRent: $%d%nEntertainment: $%d%nTransportation: $%d%nOther: $%d%n",
                     totalFood, totalRent, totalEntertainment, totalTransportation, totalOther);
@@ -187,7 +184,7 @@ public class Menu {
 
     /**
      * Prompts the user to enter a Rent expense entry and returns the double input
-     * @return An integer representing the Rent expense
+     * @return A double representing the Rent expense
      */
     private static double getRent() {
         double rent;
@@ -200,7 +197,7 @@ public class Menu {
 
     /**
      * Prompts the user to enter an Entertainment expense entry and returns the double input
-     * @return An integer representing the Entertainment expense
+     * @return A double representing the Entertainment expense
      */
     private static double getEntertainment() {
         double entertainment;
@@ -213,7 +210,7 @@ public class Menu {
 
     /**
      * Prompts the user to enter a Transportation expense entry and returns the double input
-     * @return An integer representing the Transportation expense
+     * @return A double representing the Transportation expense
      */
     private static double getTransportation() {
         double transportation;
@@ -226,7 +223,7 @@ public class Menu {
 
     /**
      * Prompts the user to enter an Other expense entry and returns the double input
-     * @return An integer representing the Other expense
+     * @return A double representing the Other expense
      */
     private static double getOthers() {
         double others;
@@ -252,7 +249,7 @@ public class Menu {
 
     /**
      * Prompts user to enter an income amount and returns the double input
-     * @return An integer representing the income amount
+     * @return A double representing the income amount
      */
     private static double getIncomeAmount() {
         double income;

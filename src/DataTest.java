@@ -43,14 +43,78 @@ class DataTest {
 
     @org.junit.jupiter.api.Test
     void storeIncome() {
+        // Test case 1: Store income for a new email
+        assertFalse(Data.storeIncome("steve jobs", "stevejobs@ucalgary.ca", 3000));
+        // Test case 2: Store income for an existing email
+        assertFalse(Data.storeIncome("steve jobs", "stevejobs@ucalgary.ca", 200));
     }
 
     @org.junit.jupiter.api.Test
-    void getAccountSummary() {
+    void storeIncome2() {
+        // Test case 2: Store negative income for an existing email
+        assertFalse(Data.storeIncome("steve jobs", "stevejobs@ucalgary.ca", -60));
+    }
+
+    @org.junit.jupiter.api.Test
+    void storeIncome3() {
+        // Test case 3: Store income with decimals for a new email
+        assertFalse(Data.storeIncome("sam belton", "sambelton1@ucalgary.ca", 232.23726318736812736));
+    }
+
+    @org.junit.jupiter.api.Test
+    void storeIncome4() {
+        // Test case 4: Store income for a new email
+        assertFalse(Data.storeIncome("may liu", "mayliu@ucalgary.ca", 100));
+    }
+
+    @org.junit.jupiter.api.Test
+    void storeIncome5() {
+        // Test case 5: Store income for a new email
+        assertFalse(Data.storeIncome("eric pham", "ericpham@ucalgary.ca", 100));
+    }
+
+    // -------------------------------------------------------------------------------------
+
+    @org.junit.jupiter.api.Test
+    void getAccountSummary1() {
+    }
+
+    @org.junit.jupiter.api.Test
+    void getAccountSummary2() {
+    }
+
+    @org.junit.jupiter.api.Test
+    void getAccountSummary3() {
+    }
+
+    @org.junit.jupiter.api.Test
+    void getAccountSummary4() {
+    }
+
+    @org.junit.jupiter.api.Test
+    void getAccountSummary5() {
+    }
+
+    // -------------------------------------------------------------------------------------
+
+    @Test
+    void calculateTotalByCategory1() {
     }
 
     @Test
-    void calculateTotalByCategory() {
+    void calculateTotalByCategory2() {
+    }
+
+    @Test
+    void calculateTotalByCategory3() {
+    }
+
+    @Test
+    void calculateTotalByCategory4() {
+    }
+
+    @Test
+    void calculateTotalByCategory5() {
     }
 
 }

@@ -1,22 +1,27 @@
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.HashMap;
+import java.time.LocalDateTime;
 /**
  * CPSC 233 W24 Group Project Data.java
- * Menu for the Finance Tracker
+ * Data storage for the Finance Tracker
  * @author Eric Pham, May Liu, Sam Bergeron Belton
  * @email eric.pham1@ucalgary.ca, may.liu1@ucalgary.ca, sam.bergeronbelton@ucalgary.ca
  * @version 1.0
  */
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.HashMap;
-import java.time.LocalDateTime;
-
 public class Data {
-    // creating an empty arraylist
+    /**
+     * Hashmaps to store user expenses and incomes
+     * expenses and incomes entries are linked with time
+     */
     public static final HashMap<String, ArrayList<Object[]>> expenses = new HashMap<>();
     public static final HashMap<String, ArrayList<Object[]>> incomes = new HashMap<>();
 
-    // hashset for duplicate email checking
+    /**
+     * Hashset to store emails
+     * ensures each email is unique
+     */
     private static final HashSet<String> emails = new HashSet<>();
 
     // Variables for expense indices (constants with no meaning/assigned value)
@@ -37,6 +42,17 @@ public class Data {
     public static final int INDEX_INCOME_AMOUNT = 2;
     public static final int INDEX_INCOME_TIMESTAMP = 3;
 
+    /**
+     * Stores expense information from the user
+     * @param name name of the user
+     * @param email email address of the user
+     * @param foodExpenses the amount of expenses for the food category
+     * @param rentExpenses the amount of expenses for the rent category
+     * @param entertainmentExpenses the amount of expenses for the entertainment category
+     * @param transportationExpenses the amount of expenses for the transportation category
+     * @param otherExpenses the amount of expenses for the other category
+     * @return returns false if the storage was successful
+     */
     public static boolean storeExpenses(String name, String email, double foodExpenses, double rentExpenses, double entertainmentExpenses, double transportationExpenses, double otherExpenses) {
         // Add email to the set of unique emails
         emails.add(email);
@@ -71,11 +87,13 @@ public class Data {
     /**
      * Stores income info for the user
      * If the user email already exists, the income entry is updated
-     * @param name name associated with the income entry
-     * @param email email address
+     *
+     * @param name         name associated with the income entry
+     * @param email        email address
      * @param incomeAmount total income amount
+     * @return
      */
-    public static void storeIncome(String name, String email, double incomeAmount) {
+    public static boolean storeIncome(String name, String email, double incomeAmount) {
         // Add email to the set of unique emails
         emails.add(email);
 
@@ -96,6 +114,7 @@ public class Data {
             incomeList.add(income);
             incomes.put(email, incomeList);
         }
+        return false;
     }
 
     /**
@@ -104,7 +123,7 @@ public class Data {
      * @param category The expense category
      * @return The total expenses for the specified category and associated email
      */
-    public static int calculateTotalByCategory(String email, String category) {
+    public static int calculateSpendingBreakdown(String email, String category) {
         int totalExpense = 0;
 
         // Check if the email is associated with expenses
