@@ -230,7 +230,10 @@ public class Menu {
                         expense[Data.INDEX_RENT],
                         expense[Data.INDEX_ENTERTAINMENT],
                         expense[Data.INDEX_TRANSPORTATION],
-                        expense[Data.INDEX_OTHER]);
+                        expense[Data.INDEX_OTHER],
+                        expense[Data.INDEX_TOTAL_INCOME],
+                        expense[Data.INDEX_TOTAL_EXPENSE]);
+
             }
         }
     }
