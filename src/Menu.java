@@ -110,7 +110,7 @@ public class Menu {
             double totalOther = Data.calculateSpendingBreakdown(email, "OTHER");
 
             System.out.printf("Total Expenses for %s:%n", email);
-            System.out.printf("Food: $%f%nRent: $%f%nEntertainment: $%f%nTransportation: $%f%nOther: $%f%n",
+            System.out.printf("Food: $%.2f%nRent: $%.2f%nEntertainment: $%.2f%nTransportation: $%.2f%nOther: $%.2f%n",
                     totalFood, totalRent, totalEntertainment, totalTransportation, totalOther);
         }
         else {
