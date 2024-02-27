@@ -43,9 +43,9 @@ class DataTest {
 
     @org.junit.jupiter.api.Test
     void storeIncome() {
-        // Test case 1: Store income for a new email
+        // Test case 1.1: Store income for a new email
         assertFalse(Data.storeIncome("steve jobs", "stevejobs@ucalgary.ca", 3000));
-        // Test case 2: Store income for an existing email
+        // Test case 1.2: Store income for an existing email
         assertFalse(Data.storeIncome("steve jobs", "stevejobs@ucalgary.ca", 200));
     }
 
@@ -63,14 +63,14 @@ class DataTest {
 
     @org.junit.jupiter.api.Test
     void storeIncome4() {
-        // Test case 4: Store income for a new email
-        assertFalse(Data.storeIncome("may liu", "mayliu@ucalgary.ca", 100));
+        // Test case 4: Store a large income for a new email
+        assertFalse(Data.storeIncome("may liu", "mayliu@ucalgary.ca", 1000000));
     }
 
     @org.junit.jupiter.api.Test
     void storeIncome5() {
-        // Test case 5: Store income for a new email
-        assertFalse(Data.storeIncome("eric pham", "ericpham@ucalgary.ca", 100));
+        // Test case 5: Store an income of 0
+        assertFalse(Data.storeIncome("eric pham", "ericpham@ucalgary.ca", 0));
     }
 
     // -------------------------------------------------------------------------------------
