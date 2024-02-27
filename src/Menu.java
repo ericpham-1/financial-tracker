@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.Scanner;
+
 /**
  * CPSC 233 W24 Group Project Menu.java
  * Menu for the Finance Tracker
