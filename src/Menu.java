@@ -29,11 +29,11 @@ public class Menu {
         optMessage = sb.toString();
     }
     // Used in menuViewAccountSummary
-//    private static final String SUMMARY_FORMAT = "%-20s\t%-20s%n\t%-6s\t%-6s\t%-13s\t%-9s\t%-6s\t";
-    private static final String SUMMARY_FORMAT = "%-20s %-20s %10s %10s %15s %15s %10s%n";
+    private static final String SUMMARY_FORMAT = "%-20s %-20s %10s %10s %15s %15s %10s %15s%n";
 
-    private static final String ACCOUNT_HEADER = String.format("%-20s %-20s %10s %10s %15s %15s %10s%n", "NAME", "EMAIL", "FOOD", "RENT",
-            "ENTERTAINMENT", "TRANSPORT", "OTHER");
+    private static final String ACCOUNT_HEADER = String.format("%-20s %-20s %10s %10s %15s %15s %10s %15s%n",
+            "NAME", "EMAIL", "FOOD", "RENT", "ENTERTAINMENT", "TRANSPORT", "OTHER", "TOTAL INCOME");
+
     private static String ACCOUNT_SEP = "";
     static {
         for (int i = 0; i < ACCOUNT_HEADER.length(); i ++) {
@@ -181,7 +181,9 @@ public class Menu {
         String name = getName();
         String email = getEmail();
         int incomeAmount = getIncomeAmount();
-        Data.storeIncome(name, email, incomeAmount);
+        int totalIncome = getTotalIncome(email);
+
+        Data.storeIncome(name, email, incomeAmount, totalIncome);
         System.out.println("Income stored successfully.");
     }
 
@@ -248,9 +250,7 @@ public class Menu {
                         expense[Data.INDEX_ENTERTAINMENT],
                         expense[Data.INDEX_TRANSPORTATION],
                         expense[Data.INDEX_OTHER],
-                        expense[Data.INDEX_TOTAL_INCOME],
-                        expense[Data.INDEX_TOTAL_EXPENSE]);
-
+                        expense[Data.INDEX_INCOME_AMOUNT]);
             }
         }
     }

@@ -20,15 +20,13 @@ public class Data {
     public static final int INDEX_TRANSPORTATION = 5;
     public static final int INDEX_OTHER = 6;
     public static final int INDEX_EXPENSE_TIMESTAMP = 7;
-    public static final int INDEX_TOTAL_INCOME = 8;
-    public static final int INDEX_TOTAL_EXPENSE = 9;
 
     public static boolean storeExpenses(String name, String email, int foodExpenses, int rentExpenses, int entertainmentExpenses, int transportationExpenses, int otherExpenses) {
         // Add email to the set of unique emails
         emails.add(email);
 
         // Create an expense array
-        Object[] expense = new Object[10];
+        Object[] expense = new Object[8];
         expense[INDEX_NAME] = name;
         expense[INDEX_EMAIL] = email;
         expense[INDEX_FOOD] = foodExpenses;
@@ -37,8 +35,6 @@ public class Data {
         expense[INDEX_TRANSPORTATION] = transportationExpenses;
         expense[INDEX_OTHER] = otherExpenses;
         expense[INDEX_EXPENSE_TIMESTAMP] = LocalDateTime.now();
-        expense[INDEX_TOTAL_INCOME] = otherExpenses;
-        expense[INDEX_TOTAL_EXPENSE] = otherExpenses;
 
         // Check if the email already exists in the expenses map
         if (expenses.containsKey(email)) {
@@ -58,17 +54,19 @@ public class Data {
     public static final int INDEX_NAME_INCOME = 0;
     public static final int INDEX_EMAIL_INCOME = 1;
     public static final int INDEX_INCOME_AMOUNT = 2;
-    public static final int INDEX_INCOME_TIMESTAMP = 3;
+    public static final int INDEX_TOTAL_INCOME = 3;
+    public static final int INDEX_INCOME_TIMESTAMP = 4;
 
-    public static void storeIncome(String name, String email, int incomeAmount) {
+    public static void storeIncome(String name, String email, int incomeAmount, int totalIncome) {
         // Add email to the set of unique emails
         emails.add(email);
 
         // Create an income array
-        Object[] income = new Object[4];
+        Object[] income = new Object[5];
         income[INDEX_NAME_INCOME] = name;
         income[INDEX_EMAIL_INCOME] = email;
         income[INDEX_INCOME_AMOUNT] = incomeAmount;
+        income[INDEX_TOTAL_INCOME] = totalIncome;
         income[INDEX_INCOME_TIMESTAMP] = LocalDateTime.now();
 
         // Check if the email already exists in the incomes map
