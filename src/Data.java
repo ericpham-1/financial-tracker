@@ -42,7 +42,6 @@ public class Data {
         if (expenses.containsKey(email)) {
             // Update existing expenses entry
             expenses.get(email).add(expense);
-            System.out.println(expenses);
 
         } else {
             // Create a new entry for the email in the expenses map
