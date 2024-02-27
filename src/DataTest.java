@@ -1,3 +1,5 @@
+import org.junit.jupiter.api.Test;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class DataTest {
@@ -40,4 +42,9 @@ class DataTest {
     @org.junit.jupiter.api.Test
     void getAccountSummary() {
     }
+
+    @Test
+    void calculateTotalByCategory() {
+    }
+
 }

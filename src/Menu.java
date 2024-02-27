@@ -5,6 +5,7 @@
  * @email eric.pham1@ucalgary.ca, may.liu1@ucalgary.ca, sam.bergeronbelton@ucalgary.ca
  * @version 1.0
  */
+
 import java.util.ArrayList;
 import java.util.Scanner;
 
