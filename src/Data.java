@@ -29,7 +29,7 @@ public class Data {
     public static final int INDEX_INCOME_AMOUNT = 2;
     public static final int INDEX_INCOME_TIMESTAMP = 3;
 
-    public static boolean storeExpenses(String name, String email, int foodExpenses, int rentExpenses, int entertainmentExpenses, int transportationExpenses, int otherExpenses) {
+    public static boolean storeExpenses(String name, String email, double foodExpenses, double rentExpenses, double entertainmentExpenses, double transportationExpenses, double otherExpenses) {
         // Add email to the set of unique emails
         emails.add(email);
 
@@ -67,7 +67,7 @@ public class Data {
      * @param email email address
      * @param incomeAmount total income amount
      */
-    public static void storeIncome(String name, String email, int incomeAmount) {
+    public static void storeIncome(String name, String email, double incomeAmount) {
         // Add email to the set of unique emails
         emails.add(email);
 

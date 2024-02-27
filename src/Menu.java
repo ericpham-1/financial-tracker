@@ -114,11 +114,11 @@ public class Menu {
         System.out.println("Enter information about an expense:");
         String name = getName();
         String email = getEmail();
-        int foodExpenses = getFood();
-        int rentExpenses = getRent();
-        int entertainmentExpenses = getEntertainment();
-        int transportationExpenses = getTransportation();
-        int otherExpenses = getOthers();
+        double foodExpenses = getFood();
+        double rentExpenses = getRent();
+        double entertainmentExpenses = getEntertainment();
+        double transportationExpenses = getTransportation();
+        double otherExpenses = getOthers();
         emailExists = Data.storeExpenses(name, email, foodExpenses, rentExpenses, entertainmentExpenses, transportationExpenses, otherExpenses);
         if (!emailExists) {
             System.out.println("Expense stored successfully.");
@@ -156,67 +156,66 @@ public class Menu {
      * Prompts the user to enter a Food expense entry and returns the integer input
      * @return An integer representing the Food expense
      */
-    private static int getFood() {
-        String food;
+    private static double getFood() {
+        double food;
         do {
             System.out.println("Enter your food expenses: ");
-            food = scanner.nextLine().trim();
-        } while (food.isEmpty());
-        // Parsing for integers
-        return Integer.parseInt(food);
+            food = Double.parseDouble(scanner.nextLine().trim());
+        } while (food <= 0);
+        return food;
     }
 
     /**
      * Prompts the user to enter a Rent expense entry and returns the integer input
      * @return An integer representing the Rent expense
      */
-    private static int getRent() {
-        String rent;
+    private static double getRent() {
+        double rent;
         do {
             System.out.println("Enter your rent expenses: ");
-            rent = scanner.nextLine().trim();
-        } while (rent.isEmpty());
-        // note: all the functions will crash if not given an int value for now (will change)
-        return Integer.parseInt(rent);
+            rent = Double.parseDouble(scanner.nextLine().trim());
+        } while (rent <= 0);
+        return rent;
     }
 
     /**
      * Prompts the user to enter an Entertainment expense entry and returns the integer input
      * @return An integer representing the Entertainment expense
      */
-    private static int getEntertainment() {
-        String entertainment;
+    private static double getEntertainment() {
+        double entertainment;
         do {
             System.out.println("Enter your entertainment expenses: ");
-            entertainment = scanner.nextLine().trim();
-        } while (entertainment.isEmpty());
-        return Integer.parseInt(entertainment);
+            entertainment = Double.parseDouble(scanner.nextLine().trim());
+        } while (entertainment <= 0);
+        return entertainment;
     }
 
     /**
      * Prompts the user to enter a Transportation expense entry and returns the integer input
      * @return An integer representing the Transportation expense
      */
-    private static int getTransportation() {
-        String transportation;
+    private static double getTransportation() {
+        double transportation;
         do {
             System.out.println("Enter your transportation expenses: ");
-            transportation = scanner.nextLine().trim();
-        } while (transportation.isEmpty());
-        return Integer.parseInt(transportation);
+            transportation = Double.parseDouble(scanner.nextLine().trim());
+        } while (transportation <= 0);
+        return transportation;
     }
+
 
     /**
      * Prompts the user to enter an Other expense entry and returns the integer input
      * @return An integer representing the Other expense
      */
-    private static int getOthers() {
-        String others;
+    private static double getOthers() {
+        double others;
         do {
             System.out.println("Enter all other expenses: ");
-            others = scanner.nextLine().trim();
-        } while (others.isEmpty());
-        return Integer.parseInt(others);
+            others = Double.parseDouble(scanner.nextLine().trim());
+        } while (others <= 0);
+        return others;
     }
 
     /**
@@ -227,7 +226,7 @@ public class Menu {
         System.out.println("Enter information about income: ");
         String name = getName();
         String email = getEmail();
-        int incomeAmount = getIncomeAmount();
+        double incomeAmount = getIncomeAmount();
         Data.storeIncome(name, email, incomeAmount);
         System.out.println("Income stored successfully.");
     }
@@ -255,13 +254,13 @@ public class Menu {
         String email = getEmail();
 
         // Calculate total expenses
-        int totalExpenses = getTotalExpenses(email);
+        double totalExpenses = getTotalExpenses(email);
 
         // Calculate total income
-        int totalIncome = getTotalIncome(email);
+        double totalIncome = getTotalIncome(email);
 
         // Calculate current balance
-        int currentBalance = totalIncome - totalExpenses;
+        double currentBalance = totalIncome - totalExpenses;
 
         // Print current balance
         System.out.println("Current Balance for " + email + ": $" + currentBalance);
@@ -272,15 +271,15 @@ public class Menu {
      * @param email email address to identify the user account
      * @return The total expenses for the user
      */
-    private static int getTotalExpenses(String email) {
-        int totalExpenses = 0;
+    private static double getTotalExpenses(String email) {
+        double totalExpenses = 0;
         ArrayList<Object[]> expenseList = Data.expenses.getOrDefault(email, new ArrayList<>());
         for (Object[] expense : expenseList) {
-            int foodExpenses = (int) expense[Data.INDEX_FOOD];
-            int rentExpenses = (int) expense[Data.INDEX_RENT];
-            int entertainmentExpenses = (int) expense[Data.INDEX_ENTERTAINMENT];
-            int transportationExpenses = (int) expense[Data.INDEX_TRANSPORTATION];
-            int otherExpenses = (int) expense[Data.INDEX_OTHER];
+            double foodExpenses = (double) expense[Data.INDEX_FOOD];
+            double rentExpenses = (double) expense[Data.INDEX_RENT];
+            double entertainmentExpenses = (double) expense[Data.INDEX_ENTERTAINMENT];
+            double transportationExpenses = (double) expense[Data.INDEX_TRANSPORTATION];
+            double otherExpenses = (double) expense[Data.INDEX_OTHER];
             totalExpenses += foodExpenses + rentExpenses + entertainmentExpenses + transportationExpenses + otherExpenses;
         }
         return totalExpenses;
@@ -291,11 +290,11 @@ public class Menu {
      * @param email email address to identify the user account
      * @return The total income for the user
      */
-    private static int getTotalIncome(String email) {
-        int totalIncome = 0;
+    private static double getTotalIncome(String email) {
+        double totalIncome = 0;
         ArrayList<Object[]> incomeList = Data.incomes.getOrDefault(email, new ArrayList<>());
         for (Object[] income : incomeList) {
-            int incomeAmount = (int) income[Data.INDEX_INCOME_AMOUNT];
+            double incomeAmount = (double) income[Data.INDEX_INCOME_AMOUNT];
             totalIncome += incomeAmount;
         }
         return totalIncome;
@@ -318,10 +317,7 @@ public class Menu {
                         expense[Data.INDEX_RENT],
                         expense[Data.INDEX_ENTERTAINMENT],
                         expense[Data.INDEX_TRANSPORTATION],
-                        expense[Data.INDEX_OTHER],
-                        expense[Data.INDEX_TOTAL_INCOME],
-                        expense[Data.INDEX_TOTAL_EXPENSE]);
-
+                        expense[Data.INDEX_OTHER]);
             }
         }
     }
@@ -334,16 +330,16 @@ public class Menu {
         String email = getEmail();
 
         // Calculate total expenses
-        int totalExpenses = getTotalExpenses(email);
+        double totalExpenses = getTotalExpenses(email);
 
         // Calculate total income
-        int totalIncome = getTotalIncome(email);
+        double totalIncome = getTotalIncome(email);
 
         // Calculate current balance
-        int currentBalance = totalIncome - totalExpenses;
+        double currentBalance = totalIncome - totalExpenses;
 
         // Print current balance
-        System.out.println("Current Balance: $" + currentBalance);
+        System.out.printf("Current Balance: $%.2f%n", currentBalance);
 
         // Print message based on balance range
         if (currentBalance <= 0) {
