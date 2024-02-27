@@ -182,6 +182,19 @@ public class Menu {
         String email = getEmail();
 
         // Calculate total expenses
+        int totalExpenses = getTotalExpenses(email);
+
+        // Calculate total income
+        int totalIncome = getTotalIncome(email);
+
+        // Calculate current balance
+        int currentBalance = totalIncome - totalExpenses;
+
+        // Print current balance
+        System.out.println("Current Balance for " + email + ": $" + currentBalance);
+    }
+
+    private static int getTotalExpenses(String email) {
         int totalExpenses = 0;
         ArrayList<Object[]> expenseList = Data.expenses.getOrDefault(email, new ArrayList<>());
         for (Object[] expense : expenseList) {
@@ -191,23 +204,18 @@ public class Menu {
             int transportationExpenses = (int) expense[Data.INDEX_TRANSPORTATION];
             int otherExpenses = (int) expense[Data.INDEX_OTHER];
             totalExpenses += foodExpenses + rentExpenses + entertainmentExpenses + transportationExpenses + otherExpenses;
-            System.out.println(totalExpenses);
         }
+        return totalExpenses;
+    }
 
-        // Calculate total income
+    private static int getTotalIncome(String email) {
         int totalIncome = 0;
         ArrayList<Object[]> incomeList = Data.incomes.getOrDefault(email, new ArrayList<>());
         for (Object[] income : incomeList) {
             int incomeAmount = (int) income[Data.INDEX_INCOME_AMOUNT];
             totalIncome += incomeAmount;
-            System.out.println(totalIncome);
         }
-
-        // Calculate current balance
-        int currentBalance = totalIncome - totalExpenses;
-
-        // Print current balance
-        System.out.println("Current Balance for " + email + ": $" + currentBalance);
+        return totalIncome;
     }
 
     private static void menuTransactionHistory() {
