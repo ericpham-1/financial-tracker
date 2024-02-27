@@ -82,4 +82,35 @@ public class Data {
             incomes.put(email, incomeList);
         }
     }
+
+    public static int calculateTotalByCategory(String email, String category) {
+        int totalExpense = 0;
+
+        // Check if the email is associated with expenses
+        if (expenses.containsKey(email)) {
+            for (Object[] expense: expenses.get(email)) {
+                // Switch statements to handle the different category options
+                switch (category) {
+                    case "FOOD":
+                        totalExpense += (int) expense[INDEX_FOOD];
+                        break;
+                    case "RENT":
+                        totalExpense += (int) expense[INDEX_RENT];
+                        break;
+                    case "ENTERTAINMENT":
+                        totalExpense += (int) expense[INDEX_ENTERTAINMENT];
+                        break;
+                    case "TRANSPORTATION":
+                        totalExpense += (int) expense[INDEX_TRANSPORTATION];
+                        break;
+                    case "OTHER":
+                        totalExpense += (int) expense[INDEX_OTHER];
+                        break;
+                    default:
+                        System.out.printf("Category %d not recognized%n", category);
+                }
+            }
+        }
+        return totalExpense;
+    }
 }

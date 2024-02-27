@@ -69,6 +69,23 @@ public class Menu {
     }
 
     private static void menuTotalSpending() {
+        String email = getEmail();
+
+        // Check if email exits in expenses
+        if (Data.expenses.containsKey(email)) {
+            int totalFood = Data.calculateTotalByCategory(email, "FOOD");
+            int totalRent = Data.calculateTotalByCategory(email, "RENT");
+            int totalEntertainment = Data.calculateTotalByCategory(email, "ENTERTAINMENT");
+            int totalTransportation = Data.calculateTotalByCategory(email, "TRANSPORTATION");
+            int totalOther = Data.calculateTotalByCategory(email, "OTHER");
+
+            System.out.printf("Total Expenses for %s:%n", email);
+            System.out.printf("Food: $%d%nRent: $%d%nEntertainment: $%d%nTransportation: $%d%nOther: $%d%n",
+                    totalFood, totalRent, totalEntertainment, totalTransportation, totalOther);
+        }
+        else {
+            System.out.println("No expenses were found for that email...");
+        }
     }
 
     private static void menuAverageSpending() {
