@@ -109,6 +109,7 @@ public class Menu {
             double totalTransportation = Data.calculateSpendingBreakdown(email, "TRANSPORTATION");
             double totalOther = Data.calculateSpendingBreakdown(email, "OTHER");
 
+            // Prints total expenses
             System.out.printf("Total Expenses for %s:%n", email);
             System.out.printf("Food: $%.2f%nRent: $%.2f%nEntertainment: $%.2f%nTransportation: $%.2f%nOther: $%.2f%n",
                     totalFood, totalRent, totalEntertainment, totalTransportation, totalOther);
@@ -361,19 +362,15 @@ public class Menu {
      */
     private static void menuAccountAnalysis() {
         String email = getEmail();
-
         // Calculate total expenses
         double totalExpenses = getTotalExpenses(email);
-
         // Calculate total income
         double totalIncome = getTotalIncome(email);
-
         // Calculate current balance
         double currentBalance = totalIncome - totalExpenses;
 
         // Print current balance
         System.out.printf("Current Balance: $%.2f%n", currentBalance);
-
         // Print message based on balance range
         if (currentBalance <= 0) {
             System.out.println("You are in debt.");
@@ -391,7 +388,6 @@ public class Menu {
      */
     private static void menuAverageSpendingByCategory() {
         String email = getEmail();
-
         // Check if email exits in expenses
         if (Data.expenses.containsKey(email)) {
             // Calculate total spending for each category
@@ -400,10 +396,8 @@ public class Menu {
             double totalEntertainment = Data.calculateSpendingBreakdown(email, "ENTERTAINMENT");
             double totalTransportation = Data.calculateSpendingBreakdown(email, "TRANSPORTATION");
             double totalOther = Data.calculateSpendingBreakdown(email, "OTHER");
-
             // Get the number of entries for this email
             int numEntries = Data.expenses.get(email).size();
-
             // Print average spending for each category
             System.out.printf("Average Spending for %s:%n", email);
             System.out.printf("Food: $%.2f%nRent: $%.2f%nEntertainment: $%.2f%nTransportation: $%.2f%nOther: $%.2f%n",
