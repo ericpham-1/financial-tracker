@@ -11,8 +11,6 @@ import java.time.LocalDateTime;
  */
 
 public class Data {
-    public static void clear() {
-    }
 
     /**
      * Hashmaps to store user expenses and incomes
@@ -94,7 +92,7 @@ public class Data {
      * @param name         name associated with the income entry
      * @param email        email address
      * @param incomeAmount total income amount
-     * @return
+     * @return false
      */
     public static boolean storeIncome(String name, String email, double incomeAmount) {
         // Add email to the set of unique emails
@@ -150,7 +148,7 @@ public class Data {
                         totalExpense += (double) expense[INDEX_OTHER];
                         break;
                     default:
-                        System.out.printf("Category %d not recognized%n", category);
+                        System.out.printf("Category %s not recognized%n", category);
                 }
             }
         }
