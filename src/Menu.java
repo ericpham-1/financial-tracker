@@ -85,8 +85,6 @@ public class Menu {
         emailExists = Data.storeExpenses(name, email, foodExpenses, rentExpenses, entertainmentExpenses, transportationExpenses, otherExpenses);
         if (!emailExists) {
             System.out.println("Expense stored successfully.");
-        } else {
-            System.out.println("This account already exists. Please use a different email.");
         }
     }
 
@@ -248,8 +246,6 @@ public class Menu {
                         expense[Data.INDEX_ENTERTAINMENT],
                         expense[Data.INDEX_TRANSPORTATION],
                         expense[Data.INDEX_OTHER]);
-//                        expense[Data.INDEX_TOTAL_EXPENSES],
-//                        expense[Data.INDEX_TOTAL_INCOME]);
             }
         }
     }
