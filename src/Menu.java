@@ -19,7 +19,6 @@ public class Menu {
         options.add("Add expense (by category)");
         options.add("Add income");
         options.add("View current balance");
-        options.add("View average spending by category");
         options.add("View total spending breakdown");
         options.add("View account summary");
         options.add("Analyze account");
@@ -102,11 +101,11 @@ public class Menu {
 
         // Check if email exits in expenses
         if (Data.expenses.containsKey(email)) {
-            int totalFood = Data.calculateSpendingBreakdown(email, "FOOD");
-            int totalRent = Data.calculateSpendingBreakdown(email, "RENT");
-            int totalEntertainment = Data.calculateSpendingBreakdown(email, "ENTERTAINMENT");
-            int totalTransportation = Data.calculateSpendingBreakdown(email, "TRANSPORTATION");
-            int totalOther = Data.calculateSpendingBreakdown(email, "OTHER");
+            double totalFood = Data.calculateSpendingBreakdown(email, "FOOD");
+            double totalRent = Data.calculateSpendingBreakdown(email, "RENT");
+            double totalEntertainment = Data.calculateSpendingBreakdown(email, "ENTERTAINMENT");
+            double totalTransportation = Data.calculateSpendingBreakdown(email, "TRANSPORTATION");
+            double totalOther = Data.calculateSpendingBreakdown(email, "OTHER");
 
             System.out.printf("Total Expenses for %s:%n", email);
             System.out.printf("Food: $%d%nRent: $%d%nEntertainment: $%d%nTransportation: $%d%nOther: $%d%n",
@@ -331,7 +330,7 @@ public class Menu {
      * Displays a table representing a summary of user accounts, showing names, email addresses, expenses by category,
      * total income and total expenses
      */
-    private static void menuViewAccountSummary() {
+    static void menuViewAccountSummary() {
         // Print account header with column names
         System.out.println(ACCOUNT_HEADER);
         // Print separator line between header and data rows

@@ -11,6 +11,9 @@ import java.time.LocalDateTime;
  */
 
 public class Data {
+    public static void clear() {
+    }
+
     /**
      * Hashmaps to store user expenses and incomes
      * expenses and incomes entries are linked with time
@@ -123,8 +126,8 @@ public class Data {
      * @param category The expense category
      * @return The total expenses for the specified category and associated email
      */
-    public static int calculateSpendingBreakdown(String email, String category) {
-        int totalExpense = 0;
+    public static double calculateSpendingBreakdown(String email, String category) {
+        double totalExpense = 0;
 
         // Check if the email is associated with expenses
         if (expenses.containsKey(email)) {
@@ -132,19 +135,19 @@ public class Data {
                 // Switch statements to handle the different category options
                 switch (category) {
                     case "FOOD":
-                        totalExpense += (int) expense[INDEX_FOOD];
+                        totalExpense += (double) expense[INDEX_FOOD];
                         break;
                     case "RENT":
-                        totalExpense += (int) expense[INDEX_RENT];
+                        totalExpense += (double) expense[INDEX_RENT];
                         break;
                     case "ENTERTAINMENT":
-                        totalExpense += (int) expense[INDEX_ENTERTAINMENT];
+                        totalExpense += (double) expense[INDEX_ENTERTAINMENT];
                         break;
                     case "TRANSPORTATION":
-                        totalExpense += (int) expense[INDEX_TRANSPORTATION];
+                        totalExpense += (double) expense[INDEX_TRANSPORTATION];
                         break;
                     case "OTHER":
-                        totalExpense += (int) expense[INDEX_OTHER];
+                        totalExpense += (double) expense[INDEX_OTHER];
                         break;
                     default:
                         System.out.printf("Category %d not recognized%n", category);
