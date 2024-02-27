@@ -19,6 +19,7 @@ public class Menu {
         options.add("Add expense (by category)");
         options.add("Add income");
         options.add("View current balance");
+        options.add("View average spending by category");
         options.add("View total spending breakdown");
         options.add("View account summary");
         options.add("Analyze account");
@@ -74,9 +75,10 @@ public class Menu {
                 case 1 -> menuAddExpense();
                 case 2 -> menuAddIncome();
                 case 3 -> menuCurrentBalance();
-                case 4 -> menuSpendingBreakdown();
-                case 5 -> menuViewAccountSummary();
-                case 6 -> menuAccountAnalysis();
+                case 4 -> menuAverageSpendingByCategory();
+                case 5 -> menuSpendingBreakdown();
+                case 6 -> menuViewAccountSummary();
+                case 7 -> menuAccountAnalysis();
                 default -> System.out.printf("Option %d not recognized%n", option);  // if the user inputs something that is not recognized
             }
             // Prompt the user to press enter to continue
@@ -381,6 +383,28 @@ public class Menu {
             System.out.println("Balance is healthy.");
         } else {
             System.out.println("You are rich!");
+        }
+    }
+
+    private static void menuAverageSpendingByCategory() {
+        String email = getEmail();
+
+        // Check if email exits in expenses
+        if (Data.expenses.containsKey(email)) {
+            double totalFood = Data.calculateSpendingBreakdown(email, "FOOD");
+            double totalRent = Data.calculateSpendingBreakdown(email, "RENT");
+            double totalEntertainment = Data.calculateSpendingBreakdown(email, "ENTERTAINMENT");
+            double totalTransportation = Data.calculateSpendingBreakdown(email, "TRANSPORTATION");
+            double totalOther = Data.calculateSpendingBreakdown(email, "OTHER");
+
+            int numEntries = Data.expenses.get(email).size(); // Get the number of entries for this email
+
+            System.out.printf("Average Spending for %s:%n", email);
+            System.out.printf("Food: $%.2f%nRent: $%.2f%nEntertainment: $%.2f%nTransportation: $%.2f%nOther: $%.2f%n",
+                    totalFood / numEntries, totalRent / numEntries, totalEntertainment / numEntries,
+                    totalTransportation / numEntries, totalOther / numEntries);
+        } else {
+            System.out.println("No expenses were found for that email...");
         }
     }
 }
