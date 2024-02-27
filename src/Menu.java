@@ -6,17 +6,14 @@ public class Menu {
     private static final ArrayList<String> options = new ArrayList<>();
     static {
         options.add("Exit");
-        options.add("Add Expense (by category)");
+        options.add("Add expense (by category)");
         options.add("Add income");
         options.add("View current balance");
-        options.add("View transaction history");
-        options.add("Add a target spending limit");
-        options.add("Add savings goals");
-        options.add("Calculate interest prediction");
+        options.add("View average spending by category");
+        options.add("View total expenses by category");
         options.add("View account summary");
 
     }
-
     private static String optMessage = """
             Store and access monthly/weekly expenses
             \tMenu Options
@@ -31,8 +28,10 @@ public class Menu {
         optMessage = sb.toString();
     }
     // Used in menuViewAccountSummary
-    private static final String SUMMARY_FORMAT = "%-20s\t%-20s%n\t%-6s\t%-6s\t%-13s\t%-9s\t%-6s\t";
-    private static final String ACCOUNT_HEADER = String.format("%-10s\t%-20s%n\t%-6s\t%-6s\t%-13s\t%-9s\t%-6s\t", "NAME", "EMAIL", "FOOD", "RENT",
+//    private static final String SUMMARY_FORMAT = "%-20s\t%-20s%n\t%-6s\t%-6s\t%-13s\t%-9s\t%-6s\t";
+    private static final String SUMMARY_FORMAT = "%-20s %-20s %10s %10s %15s %15s %10s%n";
+
+    private static final String ACCOUNT_HEADER = String.format("%-20s %-20s %10s %10s %15s %15s %10s%n", "NAME", "EMAIL", "FOOD", "RENT",
             "ENTERTAINMENT", "TRANSPORT", "OTHER");
     private static String ACCOUNT_SEP = "";
     static {
@@ -54,11 +53,9 @@ public class Menu {
                 case 1 -> menuAddExpense();
                 case 2 -> menuAddIncome();
                 case 3 -> menuCurrentBalance();
-                case 4 -> menuTransactionHistory();
-                case 5 -> menuSpendingLimit();
-                case 6 -> menuSavingGoals();
-                case 7 -> menuInterestPrediction();
-                case 8 -> menuViewAccountSummary();
+                case 4 -> menuAverageSpending();
+                case 5 -> menuTotalExpenses();
+                case 6 -> menuViewAccountSummary();
                 default -> System.out.printf("Option %d not recognized%n", option);  // if the user inputs something that is not recognized
             }
             System.out.println("Press Enter key again to continue...");
@@ -68,6 +65,12 @@ public class Menu {
              option = Integer.parseInt(choice);
         }
         System.out.printf("Thanks for using this program.%nBye!%n");
+    }
+
+    private static void menuTotalExpenses() {
+    }
+
+    private static void menuAverageSpending() {
     }
 
     private static void menuAddExpense() {
@@ -208,24 +211,6 @@ public class Menu {
         System.out.println("Current Balance for " + email + ": $" + currentBalance);
     }
 
-    private static void menuTransactionHistory() {
-        // Enter email and view transaction history for that account
-        String email = getEmail();
-        System.out.println(email); // placeholder
-    }
-
-    private static void menuSpendingLimit() {
-
-    }
-
-    private static void menuSavingGoals() {
-
-    }
-
-    private static void menuInterestPrediction() {
-        // Choose account, get current balance, input interest rate and time frame, return result
-    }
-
     private static void menuViewAccountSummary() {
         System.out.println(ACCOUNT_HEADER);
         System.out.println(ACCOUNT_SEP);
@@ -240,6 +225,8 @@ public class Menu {
                         expense[Data.INDEX_ENTERTAINMENT],
                         expense[Data.INDEX_TRANSPORTATION],
                         expense[Data.INDEX_OTHER]);
+//                        expense[Data.INDEX_TOTAL_EXPENSES],
+//                        expense[Data.INDEX_TOTAL_INCOME]);
             }
         }
     }

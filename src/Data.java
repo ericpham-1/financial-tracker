@@ -71,12 +71,7 @@ public class Data {
 
     // to check for duplicate emails
     private static boolean checkExistEmails(String email) {
-        boolean result = emails.contains(email);
-        // adding the email to the email list if it's not contained in the set already
-        if (!result) {
-            emails.add(email);
-        }
-        return result;
+        return emails.contains(email);
     }
 
     // Variables for income indices
