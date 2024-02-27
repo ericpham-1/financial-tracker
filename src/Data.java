@@ -19,15 +19,16 @@ public class Data {
     public static final int INDEX_ENTERTAINMENT = 4;
     public static final int INDEX_TRANSPORTATION = 5;
     public static final int INDEX_OTHER = 6;
-    public static final int INDEX_WITHDRAW = 7;
-    public static final int INDEX_EXPENSE_TIMESTAMP = 8;
+    public static final int INDEX_EXPENSE_TIMESTAMP = 7;
+    public static final int INDEX_TOTAL_INCOME = 8;
+    public static final int INDEX_TOTAL_EXPENSE = 9;
 
     public static boolean storeExpenses(String name, String email, int foodExpenses, int rentExpenses, int entertainmentExpenses, int transportationExpenses, int otherExpenses) {
         // Add email to the set of unique emails
         emails.add(email);
 
         // Create an expense array
-        Object[] expense = new Object[9];
+        Object[] expense = new Object[10];
         expense[INDEX_NAME] = name;
         expense[INDEX_EMAIL] = email;
         expense[INDEX_FOOD] = foodExpenses;
@@ -35,8 +36,9 @@ public class Data {
         expense[INDEX_ENTERTAINMENT] = entertainmentExpenses;
         expense[INDEX_TRANSPORTATION] = transportationExpenses;
         expense[INDEX_OTHER] = otherExpenses;
-        expense[INDEX_WITHDRAW] = false;
         expense[INDEX_EXPENSE_TIMESTAMP] = LocalDateTime.now();
+        expense[INDEX_TOTAL_INCOME] = otherExpenses;
+        expense[INDEX_TOTAL_EXPENSE] = otherExpenses;
 
         // Check if the email already exists in the expenses map
         if (expenses.containsKey(email)) {
@@ -79,9 +81,5 @@ public class Data {
             incomeList.add(income);
             incomes.put(email, incomeList);
         }
-    }
-
-    public static HashMap<String, ArrayList<Object[]>> getAccountSummary () {
-        return expenses;
     }
 }
