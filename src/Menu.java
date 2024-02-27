@@ -276,9 +276,9 @@ public class Menu {
         // Print message based on balance range
         if (currentBalance <= 0) {
             System.out.println("You are in debt.");
-        } else if (currentBalance <= 100) {
+        } else if (currentBalance <= 50) {
             System.out.println("Low balance.");
-        } else if (currentBalance <= 500) {
+        } else if (currentBalance <= 1000) {
             System.out.println("Balance is healthy.");
         } else {
             System.out.println("You are rich!");
