@@ -71,11 +71,13 @@ public class Data {
     /**
      * Stores income info for the user
      * If the user email already exists, the income entry is updated
-     * @param name name associated with the income entry
-     * @param email email address
+     *
+     * @param name         name associated with the income entry
+     * @param email        email address
      * @param incomeAmount total income amount
+     * @return
      */
-    public static void storeIncome(String name, String email, double incomeAmount) {
+    public static boolean storeIncome(String name, String email, double incomeAmount) {
         // Add email to the set of unique emails
         emails.add(email);
 
@@ -96,6 +98,7 @@ public class Data {
             incomeList.add(income);
             incomes.put(email, incomeList);
         }
+        return false;
     }
 
     /**
