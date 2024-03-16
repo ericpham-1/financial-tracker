@@ -18,19 +18,13 @@ public class Data {
      * expenses and incomes entries are linked with time
      */
     public static final HashMap<String, ArrayList<ExpensesList>> expenses = new HashMap<>();
-    public static final HashMap<String, ArrayList<Object[]>> incomes = new HashMap<>();
+    public static final HashMap<String, ArrayList<IncomeList>> incomes = new HashMap<>();
     private static final HashSet<String> emails = new HashSet<>();
 
     /**
      * Hashset to store emails
      * ensures each email is unique
      */
-
-    // Variables for income indices
-    public static final int INDEX_NAME_INCOME = 0;
-    public static final int INDEX_EMAIL_INCOME = 1;
-    public static final int INDEX_INCOME_AMOUNT = 2;
-    public static final int INDEX_INCOME_TIMESTAMP = 3;
 
     /**
      * Stores expense information from the user
@@ -55,9 +49,9 @@ public class Data {
             expenses.get(email).add(expensesList);
         } else {
             // Otherwise, create a new entry for the email in the expenses map
-            ArrayList<ExpensesList> expensesListArrayList = new ArrayList<>();
-            expensesListArrayList.add(expensesList);
-            expenses.put(email, expensesListArrayList);
+            ArrayList<ExpensesList> expensesEmailEntry = new ArrayList<>();
+            expensesEmailEntry.add(expensesList);
+            expenses.put(email, expensesEmailEntry);
         }
         return true;
     }
@@ -75,22 +69,17 @@ public class Data {
         // Add email to the set of unique emails
         emails.add(email);
 
-        // Create an income array
-        Object[] income = new Object[4];
-        income[INDEX_NAME_INCOME] = name;
-        income[INDEX_EMAIL_INCOME] = email;
-        income[INDEX_INCOME_AMOUNT] = incomeAmount;
-        income[INDEX_INCOME_TIMESTAMP] = LocalDateTime.now();
+        IncomeList incomeList = new IncomeList(name, email, incomeAmount, LocalDateTime.now());
 
         // Check if the email already exists in the incomes map
         if (incomes.containsKey(email)) {
             // Update existing incomes entry
-            incomes.get(email).add(income);
+            incomes.get(email).add(incomeList);
         } else {
             // Create a new entry for the email in the incomes map
-            ArrayList<Object[]> incomeList = new ArrayList<>();
-            incomeList.add(income);
-            incomes.put(email, incomeList);
+            ArrayList<IncomeList> incomeEmailEntry = new ArrayList<>();
+            incomeEmailEntry.add(incomeList);
+            incomes.put(email, incomeEmailEntry);
         }
         return false;
     }
