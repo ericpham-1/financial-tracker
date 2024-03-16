@@ -318,10 +318,10 @@ public class Menu {
         // Initialize total income to 0
         double totalIncome = 0;
         // Retrieve the arrayList of incomes for the given email
-        ArrayList<Object[]> incomeList = Data.incomes.getOrDefault(email, new ArrayList<>());
+        ArrayList<IncomeList> incomeList = Data.incomes.getOrDefault(email, new ArrayList<>());
         // Iterate through the income entries and sum them
-        for (Object[] income : incomeList) {
-            double incomeAmount = (double) income[Data.INDEX_INCOME_AMOUNT];
+        for (IncomeList income : incomeList) {
+            double incomeAmount = income.getIncomeAmount();
             // Add the income entries together
             totalIncome += incomeAmount;
         }

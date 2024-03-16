@@ -1,8 +1,6 @@
 import java.time.LocalDateTime;
 
 public class ExpensesList {
-    public static final int INDEX_EXPENSE_TIMESTAMP = 7;
-
     private String name, email;
     private double foodExpenses, rentExpenses, entertainmentExpenses, transportationExpenses, otherExpenses;
     private LocalDateTime timestamp;
