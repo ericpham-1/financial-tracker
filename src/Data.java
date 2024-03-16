@@ -1,3 +1,4 @@
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.HashMap;
@@ -16,26 +17,14 @@ public class Data {
      * Hashmaps to store user expenses and incomes
      * expenses and incomes entries are linked with time
      */
-    public static final HashMap<String, ArrayList<Object[]>> expenses = new HashMap<>();
+    public static final HashMap<String, ArrayList<ExpensesList>> expenses = new HashMap<>();
     public static final HashMap<String, ArrayList<Object[]>> incomes = new HashMap<>();
+    private static final HashSet<String> emails = new HashSet<>();
 
     /**
      * Hashset to store emails
      * ensures each email is unique
      */
-    private static final HashSet<String> emails = new HashSet<>();
-
-    // Variables for expense indices (constants with no meaning/assigned value)
-    public static final int INDEX_NAME = 0;
-    public static final int INDEX_EMAIL = 1;
-    public static final int INDEX_FOOD = 2;
-    public static final int INDEX_RENT = 3;
-    public static final int INDEX_ENTERTAINMENT = 4;
-    public static final int INDEX_TRANSPORTATION = 5;
-    public static final int INDEX_OTHER = 6;
-    public static final int INDEX_EXPENSE_TIMESTAMP = 7;
-    public static final int INDEX_TOTAL_INCOME = 8;
-    public static final int INDEX_TOTAL_EXPENSE = 9;
 
     // Variables for income indices
     public static final int INDEX_NAME_INCOME = 0;
@@ -58,31 +47,19 @@ public class Data {
         // Add email to the set of unique emails
         emails.add(email);
 
-        // Create an expense array
-        Object[] expense = new Object[10];
-        expense[INDEX_NAME] = name;
-        expense[INDEX_EMAIL] = email;
-        expense[INDEX_FOOD] = foodExpenses;
-        expense[INDEX_RENT] = rentExpenses;
-        expense[INDEX_ENTERTAINMENT] = entertainmentExpenses;
-        expense[INDEX_TRANSPORTATION] = transportationExpenses;
-        expense[INDEX_OTHER] = otherExpenses;
-        expense[INDEX_EXPENSE_TIMESTAMP] = LocalDateTime.now();
-        expense[INDEX_TOTAL_INCOME] = otherExpenses;
-        expense[INDEX_TOTAL_EXPENSE] = otherExpenses;
+        ExpensesList expensesList = new ExpensesList(name, email, foodExpenses, rentExpenses, entertainmentExpenses, transportationExpenses, otherExpenses, LocalDateTime.now());
 
         // Check if the email already exists in the expenses map
         if (expenses.containsKey(email)) {
-            // Update existing expenses entry
-            expenses.get(email).add(expense);
-
+            // Update existing expenses entry for the email
+            expenses.get(email).add(expensesList);
         } else {
-            // Create a new entry for the email in the expenses map
-            ArrayList<Object[]> expensesList = new ArrayList<>();
-            expensesList.add(expense);
-            expenses.put(email, expensesList);
+            // Otherwise, create a new entry for the email in the expenses map
+            ArrayList<ExpensesList> expensesListArrayList = new ArrayList<>();
+            expensesListArrayList.add(expensesList);
+            expenses.put(email, expensesListArrayList);
         }
-        return false;
+        return true;
     }
 
     /**
@@ -129,23 +106,23 @@ public class Data {
 
         // Check if the email is associated with expenses
         if (expenses.containsKey(email)) {
-            for (Object[] expense: expenses.get(email)) {
+            for (ExpensesList expense: expenses.get(email)) {
                 // Switch statements to handle the different category options
                 switch (category) {
                     case "FOOD":
-                        totalExpense += (double) expense[INDEX_FOOD];
+                        totalExpense += expense.getFoodExpenses();
                         break;
                     case "RENT":
-                        totalExpense += (double) expense[INDEX_RENT];
+                        totalExpense += expense.getRentExpenses();
                         break;
                     case "ENTERTAINMENT":
-                        totalExpense += (double) expense[INDEX_ENTERTAINMENT];
+                        totalExpense += expense.getEntertainmentExpenses();
                         break;
                     case "TRANSPORTATION":
-                        totalExpense += (double) expense[INDEX_TRANSPORTATION];
+                        totalExpense += expense.getTransportationExpenses();
                         break;
                     case "OTHER":
-                        totalExpense += (double) expense[INDEX_OTHER];
+                        totalExpense += expense.getOtherExpenses();
                         break;
                     default:
                         System.out.printf("Category %s not recognized%n", category);
