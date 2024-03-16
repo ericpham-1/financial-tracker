@@ -17,4 +17,50 @@ public class ExpensesList {
         this.otherExpenses = otherExpenses;
         this.timestamp = timestamp;
     }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public int getFoodExpenses() {
+        return foodExpenses;
+    }
+
+    public int getRentExpenses() {
+        return rentExpenses;
+    }
+
+    public int getEntertainmentExpenses() {
+        return entertainmentExpenses;
+    }
+
+    public int getTransportationExpenses() {
+        return transportationExpenses;
+    }
+
+    public int getOtherExpenses() {
+        return otherExpenses;
+    }
+
+    public LocalDateTime getTimestamp() {
+        return timestamp;
+    }
+
+    @Override
+    public String toString() {
+        return "ExpensesList{" +
+                "name='" + name + '\'' +
+                ", email='" + email + '\'' +
+                ", foodExpenses=" + foodExpenses +
+                ", rentExpenses=" + rentExpenses +
+                ", entertainmentExpenses=" + entertainmentExpenses +
+                ", transportationExpenses=" + transportationExpenses +
+                ", otherExpenses=" + otherExpenses +
+                ", timestamp=" + timestamp +
+                '}';
+    }
 }
