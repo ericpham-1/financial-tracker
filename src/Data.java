@@ -81,7 +81,6 @@ public class Data {
             incomeEmailEntry.add(incomeList);
             incomes.put(email, incomeEmailEntry);
         }
-        // test if it runs while returning true tho****
         return false;
     }
 
