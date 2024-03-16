@@ -293,15 +293,15 @@ public class Menu {
         // Initialize total expenses
         double totalExpenses = 0;
         // Retrieve the arrayList of expenses for the given email
-        ArrayList<Object[]> expenseList = Data.expenses.getOrDefault(email, new ArrayList<>());
+        ArrayList<ExpensesList> expenseList = Data.expenses.getOrDefault(email, new ArrayList<>());
         // Iterate through the expense entries and sum them by category
-        for (Object[] expense : expenseList) {
+        for (ExpensesList expense : expenseList) {
             // Extract each expense entry
-            double foodExpenses = (double) expense[Data.INDEX_FOOD];
-            double rentExpenses = (double) expense[Data.INDEX_RENT];
-            double entertainmentExpenses = (double) expense[Data.INDEX_ENTERTAINMENT];
-            double transportationExpenses = (double) expense[Data.INDEX_TRANSPORTATION];
-            double otherExpenses = (double) expense[Data.INDEX_OTHER];
+            double foodExpenses = expense.getFoodExpenses();
+            double rentExpenses = expense.getRentExpenses();
+            double entertainmentExpenses = expense.getEntertainmentExpenses();
+            double transportationExpenses = expense.getTransportationExpenses();
+            double otherExpenses = expense.getOtherExpenses();
             // Add the expenses from all categories
             totalExpenses += foodExpenses + rentExpenses + entertainmentExpenses + transportationExpenses + otherExpenses;
         }
@@ -340,18 +340,18 @@ public class Menu {
         System.out.println(ACCOUNT_SEP);
 
         // Iterate through each list of expenses for each user
-        for (ArrayList<Object[]> expenseList : Data.expenses.values()) {
+        for (ArrayList<ExpensesList> expenseList : Data.expenses.values()) {
             // Iterate through each expense entry in the list
-            for (Object[] expense : expenseList) {
+            for (ExpensesList expense : expenseList) {
                 // Print the summary format with data from the expense entry
                 System.out.printf(SUMMARY_FORMAT,
-                        expense[Data.INDEX_NAME],
-                        expense[Data.INDEX_EMAIL],
-                        expense[Data.INDEX_FOOD],
-                        expense[Data.INDEX_RENT],
-                        expense[Data.INDEX_ENTERTAINMENT],
-                        expense[Data.INDEX_TRANSPORTATION],
-                        expense[Data.INDEX_OTHER]);
+                    expense.getName(),
+                    expense.getEmail(),
+                    expense.getFoodExpenses(),
+                    expense.getRentExpenses(),
+                    expense.getEntertainmentExpenses(),
+                    expense.getTransportationExpenses(),
+                    expense.getOtherExpenses());
             }
         }
     }
