@@ -1,3 +1,5 @@
+package core.objects;
+
 import java.time.LocalDateTime;
 
 public class ExpensesList {
@@ -50,7 +52,7 @@ public class ExpensesList {
 
     @Override
     public String toString() {
-        return "ExpensesList{" +
+        return "core.objects.ExpensesList{" +
                 "name='" + name + '\'' +
                 ", email='" + email + '\'' +
                 ", foodExpenses=" + foodExpenses +

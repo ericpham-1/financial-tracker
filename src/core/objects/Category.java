@@ -1,3 +1,5 @@
+package core.objects;
+
 import java.util.ArrayList;
 
 public class Category {

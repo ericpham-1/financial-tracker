@@ -1,11 +1,15 @@
-import java.time.LocalDate;
+package core;
+
+import core.objects.ExpensesList;
+import core.objects.IncomeList;
+
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.HashMap;
 import java.time.LocalDateTime;
 /**
- * CPSC 233 W24 Group Project Data.java
- * Data storage for the Finance Tracker
+ * CPSC 233 W24 Group Project core.Data.java
+ * core.Data storage for the Finance Tracker
  * @author Eric Pham, May Liu, Sam Bergeron Belton
  * @email eric.pham1@ucalgary.ca, may.liu1@ucalgary.ca, sam.bergeronbelton@ucalgary.ca
  * @version 1.0
@@ -86,7 +90,7 @@ public class Data {
 
     /**
      * Calculates the total expenses for each specific category and email
-     * @param email User's email address
+     * @param email core.objects.User's email address
      * @param category The expense category
      * @return The total expenses for the specified category and associated email
      */
@@ -114,7 +118,7 @@ public class Data {
                         totalExpense += expense.getOtherExpenses();
                         break;
                     default:
-                        System.out.printf("Category %s not recognized%n", category);
+                        System.out.printf("core.objects.Category %s not recognized%n", category);
                 }
             }
         }
