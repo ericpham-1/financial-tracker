@@ -1,9 +1,14 @@
+package core;
+
+import core.objects.ExpensesList;
+import core.objects.IncomeList;
+
 import java.util.ArrayList;
 import java.util.Scanner;
 
 /**
- * CPSC 233 W24 Group Project Menu.java
- * Menu for the Finance Tracker
+ * CPSC 233 W24 Group Project core.Menu.java
+ * core.Menu for the Finance Tracker
  * @author Eric Pham, May Liu, Sam Bergeron Belton
  * @email eric.pham1@ucalgary.ca, may.liu1@ucalgary.ca, sam.bergeronbelton@ucalgary.ca
  * @version 1.0
