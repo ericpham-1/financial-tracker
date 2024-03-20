@@ -36,17 +36,4 @@ public class Expenses extends Transaction{
 
     }
 
-
-    @Override
-    public String toString() {
-        return "core.objects.ExpensesList{" +
-                "name='" + name + '\'' +
-                ", email='" + email + '\'' +
-                ", foodExpenses=" + foodExpenses +
-                ", rentExpenses=" + rentExpenses +
-                ", entertainmentExpenses=" + entertainmentExpenses +
-                ", transportationExpenses=" + transportationExpenses +
-                ", otherExpenses=" + otherExpenses +
-                '}';
-    }
 }
