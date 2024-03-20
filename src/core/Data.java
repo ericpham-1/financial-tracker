@@ -1,10 +1,11 @@
 package core;
 
-import core.objects.ExpensesList;
-import core.objects.IncomeList;
+import core.objects.Expenses;
+import core.objects.Income;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+
 import java.util.HashMap;
 import java.time.LocalDateTime;
 /**
@@ -21,8 +22,8 @@ public class Data {
      * Hashmaps to store user expenses and incomes
      * expenses and incomes entries are linked with time
      */
-    public static final HashMap<String, ArrayList<ExpensesList>> expenses = new HashMap<>();
-    public static final HashMap<String, ArrayList<IncomeList>> incomes = new HashMap<>();
+    public static final HashMap<String, ArrayList<Expenses>> expenses = new HashMap<>();
+    public static final HashMap<String, ArrayList<Income>> incomes = new HashMap<>();
     private static final HashSet<String> emails = new HashSet<>();
 
     /**
@@ -45,17 +46,17 @@ public class Data {
         // Add email to the set of unique emails
         emails.add(email);
 
-        ExpensesList expensesList = new ExpensesList(name, email, foodExpenses, rentExpenses, entertainmentExpenses, transportationExpenses, otherExpenses, LocalDateTime.now());
+        Expenses expenses = new Expenses(name, email, foodExpenses, rentExpenses, entertainmentExpenses, transportationExpenses, otherExpenses, LocalDateTime.now());
 
         // Check if the email already exists in the expenses map
-        if (expenses.containsKey(email)) {
+        if (Data.expenses.containsKey(email)) {
             // Update existing expenses entry for the email
-            expenses.get(email).add(expensesList);
+            Data.expenses.get(email).add(expenses);
         } else {
             // Otherwise, create a new entry for the email in the expenses map
-            ArrayList<ExpensesList> expensesEmailEntry = new ArrayList<>();
-            expensesEmailEntry.add(expensesList);
-            expenses.put(email, expensesEmailEntry);
+            ArrayList<Expenses> expensesEmailEntry = new ArrayList<>();
+            expensesEmailEntry.add(expenses);
+            Data.expenses.put(email, expensesEmailEntry);
         }
         return true;
     }
@@ -73,16 +74,16 @@ public class Data {
         // Add email to the set of unique emails
         emails.add(email);
 
-        IncomeList incomeList = new IncomeList(name, email, incomeAmount, LocalDateTime.now());
+        Income income = new Income(name, email, incomeAmount, LocalDateTime.now());
 
         // Check if the email already exists in the incomes map
         if (incomes.containsKey(email)) {
             // Update existing incomes entry
-            incomes.get(email).add(incomeList);
+            incomes.get(email).add(income);
         } else {
             // Create a new entry for the email in the incomes map
-            ArrayList<IncomeList> incomeEmailEntry = new ArrayList<>();
-            incomeEmailEntry.add(incomeList);
+            ArrayList<Income> incomeEmailEntry = new ArrayList<>();
+            incomeEmailEntry.add(income);
             incomes.put(email, incomeEmailEntry);
         }
         return false;
@@ -99,7 +100,7 @@ public class Data {
 
         // Check if the email is associated with expenses
         if (expenses.containsKey(email)) {
-            for (ExpensesList expense: expenses.get(email)) {
+            for (Expenses expense: expenses.get(email)) {
                 // Switch statements to handle the different category options
                 switch (category) {
                     case "FOOD":

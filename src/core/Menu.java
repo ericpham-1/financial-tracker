@@ -1,7 +1,7 @@
 package core;
 
-import core.objects.ExpensesList;
-import core.objects.IncomeList;
+import core.objects.Expenses;
+import core.objects.Income;
 
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -298,9 +298,9 @@ public class Menu {
         // Initialize total expenses
         double totalExpenses = 0;
         // Retrieve the arrayList of expenses for the given email
-        ArrayList<ExpensesList> expenseList = Data.expenses.getOrDefault(email, new ArrayList<>());
+        ArrayList<Expenses> expenseList = Data.expenses.getOrDefault(email, new ArrayList<>());
         // Iterate through the expense entries and sum them by category
-        for (ExpensesList expense : expenseList) {
+        for (Expenses expense : expenseList) {
             // Extract each expense entry
             double foodExpenses = expense.getFoodExpenses();
             double rentExpenses = expense.getRentExpenses();
@@ -323,9 +323,9 @@ public class Menu {
         // Initialize total income to 0
         double totalIncome = 0;
         // Retrieve the arrayList of incomes for the given email
-        ArrayList<IncomeList> incomeList = Data.incomes.getOrDefault(email, new ArrayList<>());
+        ArrayList<Income> incomeList = Data.incomes.getOrDefault(email, new ArrayList<>());
         // Iterate through the income entries and sum them
-        for (IncomeList income : incomeList) {
+        for (Income income : incomeList) {
             double incomeAmount = income.getIncomeAmount();
             // Add the income entries together
             totalIncome += incomeAmount;
@@ -345,9 +345,9 @@ public class Menu {
         System.out.println(ACCOUNT_SEP);
 
         // Iterate through each list of expenses for each user
-        for (ArrayList<ExpensesList> expenseList : Data.expenses.values()) {
+        for (ArrayList<Expenses> expenseList : Data.expenses.values()) {
             // Iterate through each expense entry in the list
-            for (ExpensesList expense : expenseList) {
+            for (Expenses expense : expenseList) {
                 // Print the summary format with data from the expense entry
                 System.out.printf(SUMMARY_FORMAT,
                     expense.getName(),

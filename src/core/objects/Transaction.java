@@ -1,12 +1,19 @@
 package core.objects;
 
-public class Transaction {
-    private double amount;
+public abstract class Transaction {
+    private String name, email;
 
-    public Transaction(double amount) {
-        this.amount = amount;
+
+    public Transaction(String name, String email) {
+        this.name = name;
+        this.email = email;
     }
-    public double getAmount() {
-        return amount;
+    public String getName() {
+        return name;
     }
+
+    public String getEmail() {
+        return email;
+    }
+
 }
