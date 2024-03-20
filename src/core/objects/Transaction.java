@@ -16,11 +16,10 @@ public abstract class Transaction {
     /**
      * Constructor for a Transaction object.
      *
-     * @param date the date and time of the transaction
+     * @param date   the date and time of the transaction
      * @param amount the monetary amount of the transaction
-     * @param category the category of the transaction
      */
-    public Transaction(LocalDateTime date, String name, String email, double amount, String category) {
+    public Transaction(LocalDateTime date, String name, String email, double amount) {
         this.date = date;
         this.name = name;
         this.email = email;
@@ -60,5 +59,4 @@ public abstract class Transaction {
      *
      * @return a string containing details of the transaction.
      */
-    public abstract String getDetails();
 }

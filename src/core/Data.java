@@ -2,6 +2,7 @@ package core;
 
 import core.objects.Expenses;
 import core.objects.Income;
+import core.objects.Transaction;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -42,11 +43,11 @@ public class Data {
      * @param otherExpenses the amount of expenses for the other category
      * @return returns false if the storage was successful
      */
-    public static boolean storeExpenses(String name, String email, double foodExpenses, double rentExpenses, double entertainmentExpenses, double transportationExpenses, double otherExpenses) {
+    public static boolean storeExpenses(LocalDateTime date, String name, String email, double amount, String category, double foodExpenses, double rentExpenses, double entertainmentExpenses, double transportationExpenses, double otherExpenses) {
         // Add email to the set of unique emails
         emails.add(email);
 
-        Expenses expenses = new Expenses(name, email, foodExpenses, rentExpenses, entertainmentExpenses, transportationExpenses, otherExpenses, LocalDateTime.now());
+        Expenses expenses = new Expenses(date, name, email, amount, category, foodExpenses, rentExpenses, entertainmentExpenses, transportationExpenses, otherExpenses);
 
         // Check if the email already exists in the expenses map
         if (Data.expenses.containsKey(email)) {
@@ -67,14 +68,14 @@ public class Data {
      *
      * @param name         name associated with the income entry
      * @param email        email address
-     * @param incomeAmount total income amount
+     * @param amount total income amount
      * @return false
      */
-    public static boolean storeIncome(String name, String email, double incomeAmount) {
+    public static boolean storeIncome(LocalDateTime date, String name, String email, double amount) {
         // Add email to the set of unique emails
         emails.add(email);
 
-        Income income = new Income(name, email, incomeAmount, LocalDateTime.now());
+        Income income = new Income(date, name, email, amount);
 
         // Check if the email already exists in the incomes map
         if (incomes.containsKey(email)) {
