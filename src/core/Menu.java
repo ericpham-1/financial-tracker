@@ -14,6 +14,9 @@ import java.util.Scanner;
  * @version 1.0
  */
 
+/**
+ * Menu for the Finance Tracker, adapted to support an object-oriented approach with a focus on transactions.
+ */
 public class Menu {
     // Scanner for user input
     private static final Scanner scanner = new Scanner(System.in);
@@ -21,396 +24,81 @@ public class Menu {
     private static final ArrayList<String> options = new ArrayList<>();
     static {
         options.add("Exit");
-        options.add("Add expense (by category)");
-        options.add("Add income");
-        options.add("View current balance");
-        options.add("View average spending by category");
-        options.add("View total spending breakdown");
-        options.add("View account summary");
-        options.add("Analyze account");
-
+        options.add("Add Transaction");
+        options.add("View Transactions");
+        options.add("View Current Balance");
+        options.add("View Average Spending by Category");
+        options.add("View Total Spending Breakdown");
+        options.add("View Account Summary");
+        options.add("Analyze Account");
     }
 
-    // Message at the beginning of menu
-    private static String optMessage = """
-            Store and access monthly/weekly expenses
-            \tMenu Options
-            """;
+    // Message at the beginning of the menu
+    private static String optMessage = buildMenuOptionsMessage();
 
-    // Building the menu message
-    static {
+    // Helper method to build the initial menu options message
+    private static String buildMenuOptionsMessage() {
         StringBuilder sb = new StringBuilder();
-        sb.append(optMessage);
+        sb.append("Finance Tracker Menu\n");
         for (int i = 0; i < options.size(); i++) {
             sb.append(String.format("\t%d. %s\n", i, options.get(i)));
         }
-        optMessage = sb.toString();
-    }
-
-    // Formatting for menuViewAccountSummary
-    private static final String SUMMARY_FORMAT = "%-20s %-20s %10s %10s %15s %15s %10s%n";
-
-    // Header for menuViewAccountSummary
-    private static final String ACCOUNT_HEADER = String.format("%-20s %-20s %10s %10s %15s %15s %10s%n", "NAME", "EMAIL", "FOOD", "RENT",
-            "ENTERTAINMENT", "TRANSPORT", "OTHER");
-
-    // Separator for menuViewAccountSummary
-    private static String ACCOUNT_SEP = "";
-    static {
-        for (int i = 0; i < ACCOUNT_HEADER.length(); i ++) {
-            ACCOUNT_SEP += "-";
-        }
+        return sb.toString();
     }
 
     public static void menuLoop() {
-        // Print menu options
-        System.out.println(optMessage);
-        // Read user's choice from input
-        String choice = scanner.nextLine();
-        int option = Integer.parseInt(choice);
-        // Continue displaying the menu until user chooses to exit
-        while (option != 0) {
-            // Check if option is within valid range
-            if (option > 0 && option < options.size()) {
-                System.out.println("Press Enter key to continue...");
-                scanner.nextLine();
-            }
-            // Execute the selected menu option
+        while (true) {
+            System.out.println(optMessage);
+            System.out.print("Select an option: ");
+            int option = Integer.parseInt(scanner.nextLine());
+
             switch (option) {
-                case 1 -> menuAddExpense();
-                case 2 -> menuAddIncome();
+                case 0 -> {
+                    System.out.println("Exiting... Thank you for using Finance Tracker.");
+                    return;
+                }
+                case 1 -> addTransaction();
+                case 2 -> viewTransactions();
                 case 3 -> menuCurrentBalance();
                 case 4 -> menuAverageSpendingByCategory();
                 case 5 -> menuSpendingBreakdown();
                 case 6 -> menuViewAccountSummary();
                 case 7 -> menuAccountAnalysis();
-                default -> System.out.printf("Option %d not recognized%n", option);  // if the user inputs something that is not recognized
+                default -> System.out.println("Invalid option, please choose again.");
             }
-            // Prompt the user to press enter to continue
-            System.out.println("Press Enter key again to continue...");
-            scanner.nextLine();
-            System.out.println(optMessage);
-
-            // Read user's choice for the next iteration
-            choice = scanner.nextLine();
-            option = Integer.parseInt(choice);
-        }
-        // Goodbye message
-        System.out.printf("Thanks for using this program.%nBye!%n");
-    }
-
-    /**
-     * Displays the total amount of expenses for each category (Food, Rent, Entertainment, Transportation, Other)
-     * based on the user's input email
-     */
-    private static void menuSpendingBreakdown() {
-        String email = getEmail();
-
-        // Check if email exits in expenses
-        if (Data.expenses.containsKey(email)) {
-            double totalFood = Data.calculateSpendingBreakdown(email, "FOOD");
-            double totalRent = Data.calculateSpendingBreakdown(email, "RENT");
-            double totalEntertainment = Data.calculateSpendingBreakdown(email, "ENTERTAINMENT");
-            double totalTransportation = Data.calculateSpendingBreakdown(email, "TRANSPORTATION");
-            double totalOther = Data.calculateSpendingBreakdown(email, "OTHER");
-
-            // Prints total expenses
-            System.out.printf("Total Expenses for %s:%n", email);
-            System.out.printf("Food: $%.2f%nRent: $%.2f%nEntertainment: $%.2f%nTransportation: $%.2f%nOther: $%.2f%n",
-                    totalFood, totalRent, totalEntertainment, totalTransportation, totalOther);
-        }
-        else {
-            // If no expenses are found
-            System.out.println("No expenses were found for that email...");
         }
     }
 
-    /**
-     * Adds an expense entry to the data storage
-     * Asks the user details such as name, email, and expense amounts for different categories
-     */
-    private static void menuAddExpense() {
-        boolean emailExists;
-        // Prompt user to enter info
-        System.out.println("Enter information about an expense:");
-        // Get user inputs for name, email, and each category of expenses
-        String name = getName();
-        String email = getEmail();
-        double foodExpenses = getFood();
-        double rentExpenses = getRent();
-        double entertainmentExpenses = getEntertainment();
-        double transportationExpenses = getTransportation();
-        double otherExpenses = getOthers();
-        // Store expenses and check if email already exists
-        emailExists = Data.storeExpenses(name, email, foodExpenses, rentExpenses, entertainmentExpenses, transportationExpenses, otherExpenses);
-        // Confirm that expense was stored successfully
-        if (!emailExists) {
-            System.out.println("Expense stored successfully.");
-        }
+    private static void addTransaction() {
+        // Implementation for adding a transaction
     }
 
-    /**
-     * Prompts user to enter a name and returns the input
-     * @return a String representing the name
-     */
-    private static String getName() {
-        String name;
-        // Ensuring name is not empty
-        do {
-            System.out.println("Enter a name: ");
-            name = scanner.nextLine().trim();
-        } while(name.isEmpty());
-        return name;
+    private static void viewTransactions() {
+        // Implementation for viewing transactions
     }
 
-    /**
-     * Prompts the user to enter an email address that must end with "@ucalgary.ca" and returns the input
-     * @return a String representing a valid email address
-     */
-    public static String getEmail() {
-        String email;
-        do {
-            System.out.println("Enter an @ucalgary.ca email address: ");
-            email = scanner.nextLine().trim();
-            // Make sure it's a ucalgary email
-        } while(!email.endsWith("@ucalgary.ca"));
-        return email;
-    }
-
-    /**
-     * Prompts the user to enter a Food expense entry and returns the double input
-     * @return An integer representing the Food expense
-     */
-    private static double getFood() {
-        double food;
-        do {
-            System.out.println("Enter your food expenses: ");
-            food = Double.parseDouble(scanner.nextLine().trim());
-        } while (food <= 0);
-        return food;
-    }
-
-    /**
-     * Prompts the user to enter a Rent expense entry and returns the double input
-     * @return A double representing the Rent expense
-     */
-    private static double getRent() {
-        double rent;
-        do {
-            System.out.println("Enter your rent expenses: ");
-            rent = Double.parseDouble(scanner.nextLine().trim());
-        } while (rent <= 0); // Ensure input is positive
-        return rent;
-    }
-
-    /**
-     * Prompts the user to enter an Entertainment expense entry and returns the double input
-     * @return A double representing the Entertainment expense
-     */
-    private static double getEntertainment() {
-        double entertainment;
-        do {
-            System.out.println("Enter your entertainment expenses: ");
-            entertainment = Double.parseDouble(scanner.nextLine().trim());
-        } while (entertainment <= 0); // Ensure input is positive
-        return entertainment;
-    }
-
-    /**
-     * Prompts the user to enter a Transportation expense entry and returns the double input
-     * @return A double representing the Transportation expense
-     */
-    private static double getTransportation() {
-        double transportation;
-        do {
-            System.out.println("Enter your transportation expenses: ");
-            transportation = Double.parseDouble(scanner.nextLine().trim());
-        } while (transportation <= 0); // Ensure input is positive
-        return transportation;
-    }
-
-    /**
-     * Prompts the user to enter an Other expense entry and returns the double input
-     * @return A double representing the Other expense
-     */
-    private static double getOthers() {
-        double others;
-        do {
-            System.out.println("Enter all other expenses: ");
-            others = Double.parseDouble(scanner.nextLine().trim());
-        } while (others <= 0); // Ensure input is positive
-        return others;
-    }
-
-    /**
-     * Adds an income entry to the data storage
-     * Asks the user details such as name, email and income amount
-     */
-    private static void menuAddIncome() {
-        System.out.println("Enter information about income: ");
-        String name = getName();
-        String email = getEmail();
-        double incomeAmount = getIncomeAmount();
-        Data.storeIncome(name, email, incomeAmount);
-        System.out.println("Income stored successfully.");
-    }
-
-    /**
-     * Prompts user to enter an income amount and returns the double input
-     * @return A double representing the income amount
-     */
-    private static double getIncomeAmount() {
-        double income;
-        do {
-            System.out.println("Enter the total income amount: ");
-            income = Double.parseDouble(scanner.nextLine().trim());
-        } while (income <= 0); // Ensures the input is positive
-        return income;
-    }
-
-    /**
-     * Displays the current balance of the user by calculating the total expenses and total income,
-     * then subtracting total income by total expenses
-     * Prompts the user to enter an email address to identify the account
-      */
+    // Implement the placeholders for these methods based on your new system's capabilities
     private static void menuCurrentBalance() {
-        String email = getEmail();
-
-        // Calculate total expenses
-        double totalExpenses = getTotalExpenses(email);
-
-        // Calculate total income
-        double totalIncome = getTotalIncome(email);
-
-        // Calculate current balance
-        double currentBalance = totalIncome - totalExpenses;
-
-        // Print current balance
-        System.out.println("Current Balance for " + email + ": $" + currentBalance);
+        // Placeholder implementation
     }
 
-    /**
-     * Calculates the total expenses from the user
-     * @param email email address to identify the user account
-     * @return The total expenses for the user
-     */
-    private static double getTotalExpenses(String email) {
-        // Initialize total expenses
-        double totalExpenses = 0;
-        // Retrieve the arrayList of expenses for the given email
-        ArrayList<Expenses> expenseList = Data.expenses.getOrDefault(email, new ArrayList<>());
-        // Iterate through the expense entries and sum them by category
-        for (Expenses expense : expenseList) {
-            // Extract each expense entry
-            double foodExpenses = expense.getFoodExpenses();
-            double rentExpenses = expense.getRentExpenses();
-            double entertainmentExpenses = expense.getEntertainmentExpenses();
-            double transportationExpenses = expense.getTransportationExpenses();
-            double otherExpenses = expense.getOtherExpenses();
-            // Add the expenses from all categories
-            totalExpenses += foodExpenses + rentExpenses + entertainmentExpenses + transportationExpenses + otherExpenses;
-        }
-        // Return total expenses
-        return totalExpenses;
-    }
-
-    /**
-     * Calculates the total income from the user
-     * @param email email address to identify the user account
-     * @return The total income for the user
-     */
-    private static double getTotalIncome(String email) {
-        // Initialize total income to 0
-        double totalIncome = 0;
-        // Retrieve the arrayList of incomes for the given email
-        ArrayList<Income> incomeList = Data.incomes.getOrDefault(email, new ArrayList<>());
-        // Iterate through the income entries and sum them
-        for (Income income : incomeList) {
-            double incomeAmount = income.getIncomeAmount();
-            // Add the income entries together
-            totalIncome += incomeAmount;
-        }
-        // Return total income
-        return totalIncome;
-    }
-
-    /**
-     * Displays a table representing a summary of user accounts, showing names, email addresses, expenses by category,
-     * total income and total expenses
-     */
-    static void menuViewAccountSummary() {
-        // Print account header with column names
-        System.out.println(ACCOUNT_HEADER);
-        // Print separator line between header and data rows
-        System.out.println(ACCOUNT_SEP);
-
-        // Iterate through each list of expenses for each user
-        for (ArrayList<Expenses> expenseList : Data.expenses.values()) {
-            // Iterate through each expense entry in the list
-            for (Expenses expense : expenseList) {
-                // Print the summary format with data from the expense entry
-                System.out.printf(SUMMARY_FORMAT,
-                    expense.getName(),
-                    expense.getEmail(),
-                    expense.getFoodExpenses(),
-                    expense.getRentExpenses(),
-                    expense.getEntertainmentExpenses(),
-                    expense.getTransportationExpenses(),
-                    expense.getOtherExpenses());
-            }
-        }
-    }
-
-    /**
-     * Analyzes the user's financial status based on current balance
-     * Prints a message indicating the user's financial situation, such as being in debt, having a low balance, or being rich
-     */
-    private static void menuAccountAnalysis() {
-        String email = getEmail();
-        // Calculate total expenses
-        double totalExpenses = getTotalExpenses(email);
-        // Calculate total income
-        double totalIncome = getTotalIncome(email);
-        // Calculate current balance
-        double currentBalance = totalIncome - totalExpenses;
-
-        // Print current balance
-        System.out.printf("Current Balance: $%.2f%n", currentBalance);
-        // Print message based on balance range
-        if (currentBalance <= 0) {
-            System.out.println("You are in debt.");
-        } else if (currentBalance <= 50) {
-            System.out.println("Low balance.");
-        } else if (currentBalance <= 1000) {
-            System.out.println("Balance is healthy.");
-        } else {
-            System.out.println("You are rich!");
-        }
-    }
-
-    /**
-     * Displays the average spending for each category based on the user's email.
-     */
     private static void menuAverageSpendingByCategory() {
-        String email = getEmail();
-        // Check if email exits in expenses
-        if (Data.expenses.containsKey(email)) {
-            // Calculate total spending for each category
-            double totalFood = Data.calculateSpendingBreakdown(email, "FOOD");
-            double totalRent = Data.calculateSpendingBreakdown(email, "RENT");
-            double totalEntertainment = Data.calculateSpendingBreakdown(email, "ENTERTAINMENT");
-            double totalTransportation = Data.calculateSpendingBreakdown(email, "TRANSPORTATION");
-            double totalOther = Data.calculateSpendingBreakdown(email, "OTHER");
-            // Get the number of entries for this email
-            int numEntries = Data.expenses.get(email).size();
-            // Print average spending for each category
-            System.out.printf("Average Spending for %s:%n", email);
-            System.out.printf("Food: $%.2f%nRent: $%.2f%nEntertainment: $%.2f%nTransportation: $%.2f%nOther: $%.2f%n",
-                    totalFood / numEntries, totalRent / numEntries, totalEntertainment / numEntries,
-                    totalTransportation / numEntries, totalOther / numEntries);
-        } else {
-            // If no expenses were found
-            System.out.println("No expenses were found for that email...");
-        }
+        // Placeholder implementation
+    }
+
+    private static void menuSpendingBreakdown() {
+        // Placeholder implementation
+    }
+
+    private static void menuViewAccountSummary() {
+        // Placeholder implementation
+    }
+
+    private static void menuAccountAnalysis() {
+        // Placeholder implementation
+    }
+
+    public static void main(String[] args) {
+        menuLoop();
     }
 }
