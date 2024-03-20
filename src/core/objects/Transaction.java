@@ -28,15 +28,24 @@ public abstract class Transaction {
     }
 
     // Getters
-    public LocalDateTime getDate() {
+
+    public String getName() {
+        return name;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    protected LocalDateTime getDate() {
         return date;
     }
 
-    public double getAmount() {
+    protected double getAmount() {
         return amount;
     }
 
-    public String getCategory() {
+    protected String getCategory() {
         return category;
     }
 
