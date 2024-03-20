@@ -7,11 +7,11 @@ import java.time.LocalDateTime;
  * This class will be extended by specific types of transactions such as Income and Expense.
  */
 public abstract class Transaction {
-    protected LocalDateTime date;
-    protected String name;
-    protected String email;
-    protected double amount;
-    protected String category;
+    private LocalDateTime date;
+    private String name;
+    private String email;
+    private double amount;
+    private String category;
 
     /**
      * Constructor for a Transaction object.
