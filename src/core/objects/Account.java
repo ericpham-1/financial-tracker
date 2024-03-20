@@ -1,9 +1,9 @@
 package core.objects;
 
-public class User {
+public class Account {
     private String name, email;
 
-    public User(String name, String email) {
+    public Account(String name, String email) {
         this.name = name;
         this.email = email;
     }
