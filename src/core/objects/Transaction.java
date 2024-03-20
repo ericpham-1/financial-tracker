@@ -7,9 +7,11 @@ import java.time.LocalDateTime;
  * This class will be extended by specific types of transactions such as Income and Expense.
  */
 public abstract class Transaction {
-    private LocalDateTime date;
-    private double amount;
-    private String category;
+    protected LocalDateTime date;
+    protected String name;
+    protected String email;
+    protected double amount;
+    protected String category;
 
     /**
      * Constructor for a Transaction object.
@@ -18,8 +20,10 @@ public abstract class Transaction {
      * @param amount the monetary amount of the transaction
      * @param category the category of the transaction
      */
-    public Transaction(LocalDateTime date, double amount, String category) {
+    public Transaction(LocalDateTime date, String name, String email, double amount, String category) {
         this.date = date;
+        this.name = name;
+        this.email = email;
         this.amount = amount;
         this.category = category;
     }
