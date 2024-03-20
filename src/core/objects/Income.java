@@ -11,6 +11,7 @@ public class Income extends Transaction{
         this.timestamp = timestamp;
     }
 
+
     public double getIncomeAmount() {
         return incomeAmount;
     }

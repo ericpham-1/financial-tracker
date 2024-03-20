@@ -34,6 +34,7 @@ public class Expenses extends Transaction{
 
     public double getOtherExpenses() {
         return otherExpenses;
+
     }
 
     public LocalDateTime getTimestamp() {

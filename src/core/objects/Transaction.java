@@ -15,4 +15,5 @@ public abstract class Transaction {
     public String getEmail() {
         return email;
     }
+
 }
