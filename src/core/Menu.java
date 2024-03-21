@@ -4,6 +4,7 @@ import core.objects.Expenses;
 import core.objects.Income;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 /**
@@ -15,6 +16,8 @@ import java.util.Scanner;
  */
 
 public class Menu {
+
+    private static Data data = new Data();
     // Scanner for user input
     private static final Scanner scanner = new Scanner(System.in);
     // ArrayList of menu options
@@ -99,6 +102,45 @@ public class Menu {
         System.out.printf("Thanks for using this program.%nBye!%n");
     }
 
+
+    /**
+     * Calculates the total expenses for each specific category and email
+     *
+     * @param email    core.objects.User's email address
+     * @param category The expense category
+     * @return The total expenses for the specified category and associated email
+     */
+    public static double calculateSpendingBreakdown(String email, String category) {
+        double totalExpense = 0;
+
+        // Check if the email is associated with expenses
+        List<Expenses> expensesList = data.getExpenses().get(email);
+        if (expensesList != null) {
+            for (Expenses expense : expensesList) {
+                switch (category.toUpperCase()) {
+                    case "FOOD":
+                        totalExpense += expense.getFoodExpenses();
+                        break;
+                    case "RENT":
+                        totalExpense += expense.getRentExpenses();
+                        break;
+                    case "ENTERTAINMENT":
+                        totalExpense += expense.getEntertainmentExpenses();
+                        break;
+                    case "TRANSPORTATION":
+                        totalExpense += expense.getTransportationExpenses();
+                        break;
+                    case "OTHER":
+                        totalExpense += expense.getOtherExpenses();
+                        break;
+                    default:
+                        System.out.printf("core.objects.Category %s not recognized%n", category);
+                }
+            }
+        }
+        return totalExpense;
+    }
+
     /**
      * Displays the total amount of expenses for each category (Food, Rent, Entertainment, Transportation, Other)
      * based on the user's input email
@@ -107,12 +149,12 @@ public class Menu {
         String email = getEmail();
 
         // Check if email exits in expenses
-        if (Data.expenses.containsKey(email)) {
-            double totalFood = Data.calculateSpendingBreakdown(email, "FOOD");
-            double totalRent = Data.calculateSpendingBreakdown(email, "RENT");
-            double totalEntertainment = Data.calculateSpendingBreakdown(email, "ENTERTAINMENT");
-            double totalTransportation = Data.calculateSpendingBreakdown(email, "TRANSPORTATION");
-            double totalOther = Data.calculateSpendingBreakdown(email, "OTHER");
+        if (data.getExpenses().containsKey(email)) {
+            double totalFood = calculateSpendingBreakdown(email, "FOOD");
+            double totalRent = calculateSpendingBreakdown(email, "RENT");
+            double totalEntertainment = calculateSpendingBreakdown(email, "ENTERTAINMENT");
+            double totalTransportation = calculateSpendingBreakdown(email, "TRANSPORTATION");
+            double totalOther = calculateSpendingBreakdown(email, "OTHER");
 
             // Prints total expenses
             System.out.printf("Total Expenses for %s:%n", email);
@@ -141,9 +183,11 @@ public class Menu {
         double entertainmentExpenses = getEntertainment();
         double transportationExpenses = getTransportation();
         double otherExpenses = getOthers();
+
+        // Create an Expenses object
+        Expenses expense = new Expenses(name, email, foodExpenses, rentExpenses, entertainmentExpenses, transportationExpenses, otherExpenses);
         // Store expenses and check if email already exists
-        emailExists = Data.storeExpenses(name, email, foodExpenses, rentExpenses, entertainmentExpenses, transportationExpenses, otherExpenses);
-        // Confirm that expense was stored successfully
+        emailExists = data.storeExpenses(expense);
         if (!emailExists) {
             System.out.println("Expense stored successfully.");
         }
@@ -247,12 +291,18 @@ public class Menu {
      * Asks the user details such as name, email and income amount
      */
     private static void menuAddIncome() {
+        boolean emailExists;
         System.out.println("Enter information about income: ");
         String name = getName();
         String email = getEmail();
-        double incomeAmount = getIncomeAmount();
-        Data.storeIncome(name, email, incomeAmount);
-        System.out.println("Income stored successfully.");
+
+        // Create an Income object
+        Income income = new Income(name, email, getIncomeAmount());
+
+        emailExists = data.storeIncome(income);
+        if (!emailExists) {
+            System.out.println("Income stored successfully.");
+        }
     }
 
     /**
@@ -298,7 +348,7 @@ public class Menu {
         // Initialize total expenses
         double totalExpenses = 0;
         // Retrieve the arrayList of expenses for the given email
-        ArrayList<Expenses> expenseList = Data.expenses.getOrDefault(email, new ArrayList<>());
+        ArrayList<Expenses> expenseList = data.getExpenses().getOrDefault(email, new ArrayList<>());
         // Iterate through the expense entries and sum them by category
         for (Expenses expense : expenseList) {
             // Extract each expense entry
@@ -323,7 +373,7 @@ public class Menu {
         // Initialize total income to 0
         double totalIncome = 0;
         // Retrieve the arrayList of incomes for the given email
-        ArrayList<Income> incomeList = Data.incomes.getOrDefault(email, new ArrayList<>());
+        ArrayList<Income> incomeList = data.getIncomes().getOrDefault(email, new ArrayList<>());
         // Iterate through the income entries and sum them
         for (Income income : incomeList) {
             double incomeAmount = income.getIncomeAmount();
@@ -345,18 +395,18 @@ public class Menu {
         System.out.println(ACCOUNT_SEP);
 
         // Iterate through each list of expenses for each user
-        for (ArrayList<Expenses> expenseList : Data.expenses.values()) {
+        for (ArrayList<Expenses> expenseList : data.getExpenses().values()) {
             // Iterate through each expense entry in the list
             for (Expenses expense : expenseList) {
                 // Print the summary format with data from the expense entry
                 System.out.printf(SUMMARY_FORMAT,
-                        expense.getName(),
-                        expense.getEmail(),
-                        expense.getFoodExpenses(),
-                        expense.getRentExpenses(),
-                        expense.getEntertainmentExpenses(),
-                        expense.getTransportationExpenses(),
-                        expense.getOtherExpenses());
+                    expense.getName(),
+                    expense.getEmail(),
+                    expense.getFoodExpenses(),
+                    expense.getRentExpenses(),
+                    expense.getEntertainmentExpenses(),
+                    expense.getTransportationExpenses(),
+                    expense.getOtherExpenses());
             }
         }
     }
@@ -394,15 +444,15 @@ public class Menu {
     private static void menuAverageSpendingByCategory() {
         String email = getEmail();
         // Check if email exits in expenses
-        if (Data.expenses.containsKey(email)) {
+        if (data.getExpenses().containsKey(email)) {
             // Calculate total spending for each category
-            double totalFood = Data.calculateSpendingBreakdown(email, "FOOD");
-            double totalRent = Data.calculateSpendingBreakdown(email, "RENT");
-            double totalEntertainment = Data.calculateSpendingBreakdown(email, "ENTERTAINMENT");
-            double totalTransportation = Data.calculateSpendingBreakdown(email, "TRANSPORTATION");
-            double totalOther = Data.calculateSpendingBreakdown(email, "OTHER");
+            double totalFood = calculateSpendingBreakdown(email, "FOOD");
+            double totalRent = calculateSpendingBreakdown(email, "RENT");
+            double totalEntertainment = calculateSpendingBreakdown(email, "ENTERTAINMENT");
+            double totalTransportation = calculateSpendingBreakdown(email, "TRANSPORTATION");
+            double totalOther = calculateSpendingBreakdown(email, "OTHER");
             // Get the number of entries for this email
-            int numEntries = Data.expenses.get(email).size();
+            int numEntries = data.getExpenses().get(email).size();
             // Print average spending for each category
             System.out.printf("Average Spending for %s:%n", email);
             System.out.printf("Food: $%.2f%nRent: $%.2f%nEntertainment: $%.2f%nTransportation: $%.2f%nOther: $%.2f%n",

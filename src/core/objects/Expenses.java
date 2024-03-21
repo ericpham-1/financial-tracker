@@ -2,8 +2,6 @@ package core.objects;
 
 public class Expenses extends Transaction{
     private double foodExpenses, rentExpenses, entertainmentExpenses, transportationExpenses, otherExpenses;
-
-
     public Expenses(String name, String email, double foodExpenses, double rentExpenses, double entertainmentExpenses, double transportationExpenses, double otherExpenses) {
         super(name, email);
         this.foodExpenses = foodExpenses;
