@@ -23,6 +23,9 @@ import java.io.File;
 public class Menu {
 
     private static Data data = new Data();
+    public static Data getData() {
+        return data;
+    }
     // Scanner for user input
     private static final Scanner scanner = new Scanner(System.in);
     // ArrayList of menu options
