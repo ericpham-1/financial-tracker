@@ -138,8 +138,6 @@ public class Menu {
         // Prompt user to enter info
         System.out.println("Enter information about an expense:");
         // Get user inputs for name, email, and each category of expenses
-
-        
         String name = getName();
         String email = getEmail();
         double foodExpenses = getFood();
@@ -147,9 +145,11 @@ public class Menu {
         double entertainmentExpenses = getEntertainment();
         double transportationExpenses = getTransportation();
         double otherExpenses = getOthers();
+
+        // Create an Expenses object
+        Expenses expense = new Expenses(name, email, foodExpenses, rentExpenses, entertainmentExpenses, transportationExpenses, otherExpenses);
         // Store expenses and check if email already exists
-        LocalDateTime date = null;
-        emailExists = Data.storeExpenses(date, name, email, foodExpenses, rentExpenses, entertainmentExpenses, transportationExpenses, otherExpenses);
+        emailExists = Data.storeExpenses(expense);
         // Confirm that expense was stored successfully
         if (!emailExists) {
             System.out.println("Expense stored successfully.");
@@ -422,23 +422,23 @@ public class Menu {
         }
     }
 
-    private static void save() throws IOException {
-        String filename;
-        File file;
-        do {
-            do {
-                System.out.println("Enter a filename: ");
-                filename = scanner.nextLine().trim();
-            } while(filename.isEmpty());
-            file = new File(filename);
-        }while(file.exists() && !file.canWrite());
-        if (FileSaver.save(file, data)) {
-            System.out.printf("Saved to file %s%n", filename);
-        } else {
-            System.out.printf("Failed to save to file %s%n", filename);
-        }
-        FileSaver.save(file);
-    }
+//    private static void save() throws IOException {
+//        String filename;
+//        File file;
+//        do {
+//            do {
+//                System.out.println("Enter a filename: ");
+//                filename = scanner.nextLine().trim();
+//            } while(filename.isEmpty());
+//            file = new File(filename);
+//        }while(file.exists() && !file.canWrite());
+//        if (FileSaver.save(file, data)) {
+//            System.out.printf("Saved to file %s%n", filename);
+//        } else {
+//            System.out.printf("Failed to save to file %s%n", filename);
+//        }
+//        FileSaver.save(file);
+//    }
     private static void load() throws IOException {
         String filename;
         File file;
@@ -449,7 +449,7 @@ public class Menu {
             } while(!filename.isEmpty());
             file = new File(filename);
         }while(!file.exists() || !file.canWrite());
-        FileLoader.load(file);
+//        FileLoader.load(file);
     }
 
 }
