@@ -25,14 +25,14 @@ public class FileLoader {
                             Double.parseDouble(parts[5]), // transportationExpenses
                             Double.parseDouble(parts[6])  // otherExpenses
                     );
-                    Data.storeExpenses(expense);
+                    data.storeExpenses(expense);
                 } else if (parts.length == 3) { // Assuming Income
                     Income income = new Income(
                             parts[0], // name
                             parts[1], // email
                             Double.parseDouble(parts[2]) // incomeAmount
                     );
-                    Data.storeIncome(income);
+                    data.storeIncome(income);
                 } else {
                     System.err.println("Invalid line format: " + line);
                 }
