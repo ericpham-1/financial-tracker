@@ -477,12 +477,12 @@ public class Menu {
             } while(filename.isEmpty());
             file = new File(filename);
         }while(file.exists() && !file.canWrite());
-        if (FileSaver.save(data, file)) {
+        if (FileSaver.save(file, data)) {
             System.out.printf("Saved to file %s%n", filename);
         } else {
             System.out.printf("Failed to save to file %s%n", filename);
         }
-        FileSaver.save(file);
+        FileSaver.save(file, data);
     }
     private static void load() throws IOException {
         String filename;
