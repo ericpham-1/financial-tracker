@@ -102,7 +102,6 @@ public class Menu {
             choice = scanner.nextLine();
             option = Integer.parseInt(choice);
         }
-        // Goodbye message
         System.out.printf("Thanks for using this program.%nBye!%n");
     }
 
