@@ -190,7 +190,27 @@ class DataTest {
 
     //     -------------------------------------------------------------------------------------
 
+    @Test
+    void loadData1() {
+        // Attempts to load valid data from an existing file.
+        Data loadedData = FileLoader.load(file);
+        assertNotNull(loadedData);
+    }
 
+    @Test
+    void loadData2() {
+        // Attempts to load data from a non-existing file.
+        File nonExistentFile = new File("doesNotExist.txt");
+        Data loadedData = FileLoader.load(nonExistentFile);
+        assertNull(loadedData);
+    }
 
+    @Test
+    void loadData3() {
+        // Attempts to load data from a file with invalid format.
+        File invalidFormatFile = new File("invalidFormatFile.txt");
+        Data loadedData = FileLoader.load(invalidFormatFile);
+        assertNull(loadedData);
+    }
 
 }
