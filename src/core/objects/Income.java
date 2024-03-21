@@ -1,9 +1,13 @@
 package core.objects;
 
-import java.time.LocalDateTime;
-
 public class Income extends Transaction{
-    public Income(LocalDateTime date, String name, String email, double amount) {
-        super(date, name, email, amount);
+    private double incomeAmount;
+    public Income(String name, String email, double incomeAmount) {
+        super(name, email);
+        this.incomeAmount = incomeAmount;
+    }
+
+    public double getIncomeAmount() {
+        return incomeAmount;
     }
 }
