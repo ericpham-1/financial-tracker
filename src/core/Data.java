@@ -2,13 +2,12 @@ package core;
 
 import core.objects.Expenses;
 import core.objects.Income;
-import core.objects.Transaction;
 
 import java.util.ArrayList;
 import java.util.HashSet;
 
 import java.util.HashMap;
-import java.time.LocalDateTime;
+
 /**
  * CPSC 233 W24 Group Project core.Data.java
  * core.Data storage for the Finance Tracker
@@ -43,11 +42,11 @@ public class Data {
      * @param otherExpenses the amount of expenses for the other category
      * @return returns false if the storage was successful
      */
-    public static boolean storeExpenses(LocalDateTime date, String name, String email, double amount, String category, double foodExpenses, double rentExpenses, double entertainmentExpenses, double transportationExpenses, double otherExpenses) {
+    public static boolean storeExpenses(String name, String email, double foodExpenses, double rentExpenses, double entertainmentExpenses, double transportationExpenses, double otherExpenses) {
         // Add email to the set of unique emails
         emails.add(email);
 
-        Expenses expenses = new Expenses(date, name, email, amount, category, foodExpenses, rentExpenses, entertainmentExpenses, transportationExpenses, otherExpenses);
+        Expenses expenses = new Expenses(name, email, foodExpenses, rentExpenses, entertainmentExpenses, transportationExpenses, otherExpenses);
 
         // Check if the email already exists in the expenses map
         if (Data.expenses.containsKey(email)) {
@@ -66,16 +65,14 @@ public class Data {
      * Stores income info for the user
      * If the user email already exists, the income entry is updated
      *
-     * @param name         name associated with the income entry
-     * @param email        email address
-     * @param amount total income amount
-     * @return false
+     * @param name  name associated with the income entry
+     * @param email email address
      */
-    public static boolean storeIncome(LocalDateTime date, String name, String email, double amount) {
+    public static void storeIncome(String name, String email, double incomeAmount) {
         // Add email to the set of unique emails
         emails.add(email);
 
-        Income income = new Income(date, name, email, amount);
+        Income income = new Income(name, email, incomeAmount);
 
         // Check if the email already exists in the incomes map
         if (incomes.containsKey(email)) {
@@ -87,7 +84,6 @@ public class Data {
             incomeEmailEntry.add(income);
             incomes.put(email, incomeEmailEntry);
         }
-        return false;
     }
 
     /**
