@@ -42,9 +42,4 @@ public class Expenses extends Account {
                 ", otherExpenses=" + otherExpenses +
                 '}';
     }
-
-//    @Override
-//    public int hashcode() {
-//        return 0;
-//    }
 }

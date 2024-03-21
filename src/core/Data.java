@@ -43,10 +43,22 @@ public class Data {
         String email = expense.getEmail();
         emails.add(email);
 
-        ArrayList<Expenses> expensesList = this.expenses.getOrDefault(email, new ArrayList<>());
-        expensesList.add(expense);
-        this.expenses.put(email, expensesList);
+        // Get the list of expenses for the email that the user inputs
+        ArrayList<Expenses> expensesList = expenses.getOrDefault(email, new ArrayList<>());
 
+        // Iterates over expensesList
+        for (Expenses existingExpense : expensesList) {
+            // If an Expense object in the list matches the details of the new Expense object, it will return true in that they are equal
+            if (existingExpense.equals(expense)) {
+                // Updates the expense if there's a match
+                expensesList.set(expensesList.indexOf(existingExpense), expense);
+                return true;
+            }
+        }
+
+        // If no expenses are found, then add the new expense to the list
+        expensesList.add(expense);
+        expenses.put(email, expensesList);
         return false;
     }
 
@@ -62,9 +74,16 @@ public class Data {
         emails.add(email);
 
         ArrayList<Income> incomeList = this.incomes.getOrDefault(email, new ArrayList<>());
-        incomeList.add(income);
-        this.incomes.put(email, incomeList);
 
+        for (Income existingIncome : incomeList) {
+            if (existingIncome.equals(income)) {
+                // Found a matching income
+                return true;
+            }
+        }
+
+        incomeList.add(income);
+        incomes.put(email, incomeList);
         return false;
     }
 
