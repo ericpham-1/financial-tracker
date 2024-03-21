@@ -13,7 +13,7 @@ public class FileSaver {
         try (FileWriter fw = new FileWriter(file)) {
             for (ArrayList<Expenses> expensesList : data.getExpenses().values()) {
                 for (Expenses expense : expensesList) {
-                    fw.write(String.format("%s,%s,%2f,%2f,%2f,%2f,%2f%n",
+                    fw.write(String.format("%s,%s,%.2f,%.2f,%.2f,%.2f,%.2f%n",
                             expense.getName(), expense.getEmail(), expense.getFoodExpenses(),
                             expense.getRentExpenses(), expense.getEntertainmentExpenses(),
                             expense.getTransportationExpenses(), expense.getOtherExpenses()));
@@ -21,7 +21,7 @@ public class FileSaver {
             }
             for (ArrayList<Income> incomesList : data.getIncomes().values()) {
                 for (Income income : incomesList) {
-                    fw.write(String.format("%s,%s,%2f%n",
+                    fw.write(String.format("%s,%s,%.2f%n",
                             income.getName(), income.getEmail(), income.getIncomeAmount()));
                 }
             }
