@@ -22,7 +22,7 @@ public class FileLoader {
                 String[] parts = line.split(",");
                 String name = parts[0];
                 String email = parts[1];
-                data.storeNewAccount(name, email);
+                data.storeNewEmail(name, email);
             }
             if (!found_transactions) {
                 System.out.println("Transactions not found!");
@@ -31,15 +31,20 @@ public class FileLoader {
             while (scanner.hasNextLine()) {
                 line = scanner.nextLine();
                 String[] parts = line.split(",");
-                if (parts.length == 3) { // Expense
-                    String date = parts[0];
-                    double amount = Double.parseDouble(parts[1]);
-                    String category = parts[2];
-                    data.storeNewExpense(date, amount, category);
-                } else if (parts.length == 2) { // Income
-                    String date = parts[0];
-                    double amount = Double.parseDouble(parts[1]);
-                    data.storeNewIncome(date, amount);
+                if (parts.length == 7) { // Expense
+                    String name = parts[0];
+                    String email = parts[1];
+                    double foodExpenses = Double.parseDouble(parts[2]);
+                    double rentExpenses = Double.parseDouble(parts[3]);
+                    double entertainmentExpenses = Double.parseDouble(parts[4]);
+                    double transportationExpenses = Double.parseDouble(parts[5]);
+                    double otherExpenses = Double.parseDouble(parts[6]);
+                    Data.storeExpenses(name, email, foodExpenses, rentExpenses, entertainmentExpenses, transportationExpenses, otherExpenses);
+                } else if (parts.length == 3) { // Income
+                    String name = parts[0];
+                    String email = parts[1];
+                    double incomeAmount = Double.parseDouble(parts[2]);
+                    Data.storeIncome(name, email, incomeAmount);
                 } else {
                     System.out.println("Invalid transaction details!");
                     return null;
