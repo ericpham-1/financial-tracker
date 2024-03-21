@@ -514,7 +514,7 @@ public class Menu {
 
             file = new File(filename);
         }while(!file.exists() || !file.canRead());
-        Data data = FileLoader.load(file);
+        FileLoader.load(file, data);
         if (data == null) {
             System.err.printf("Failed to load data from file %s%n", filename);
         } else {
