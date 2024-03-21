@@ -71,7 +71,11 @@ public class Menu {
         }
     }
 
-    public static void menuLoop() {
+    public static void menuLoop(File file) {
+        if (file != null) {
+            load(file);
+        }
+
         // Print menu options
         System.out.println(optMessage);
 
@@ -508,12 +512,12 @@ public class Menu {
             file = new File(filename);
         }while(file.exists() && !file.canWrite());
         if (FileSaver.save(file, data)) {
-            System.out.printf("Saved to file %s%n", filename);
+            System.out.printf("Saved to file %s%n", file);
         } else {
-            System.out.printf("Failed to save to file %s%n", filename);
+            System.out.printf("Failed to save to file %s%n", file);
         }
-        FileSaver.save(file, data);
     }
+
     private static void load() throws IOException {
         String filename;
         File file;
@@ -526,10 +530,15 @@ public class Menu {
             file = new File(filename);
         }while(!file.exists() || !file.canRead());
         Data data = FileLoader.load(file);
+        load(file);
+    }
+
+    private static void load(File file) {
+        Data data = FileLoader.load(file);
         if (data == null) {
-            System.err.printf("Failed to load data from file %s%n", filename);
+            System.err.printf("Failed to load data from file %s%n" + file);
         } else {
-            System.out.println("Successfully loaded data!");
+            System.out.println("Successfully loaded data from file %s%n" + file);
             Menu.data = data;
         }
     }
