@@ -4,7 +4,6 @@ import core.objects.Expenses;
 import core.objects.Income;
 
 import java.io.IOException;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -494,7 +493,7 @@ public class Menu {
             } while(!filename.isEmpty());
             file = new File(filename);
         }while(!file.exists() || !file.canWrite());
-        FileLoader.load(file);
+        FileLoader.load(file, data);
     }
 
 }
