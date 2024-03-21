@@ -3,8 +3,12 @@ package core;
 import core.objects.Expenses;
 import core.objects.Income;
 
+import java.io.IOException;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Scanner;
+
+import java.io.File;
 
 /**
  * CPSC 233 W24 Group Project core.Menu.java
@@ -134,6 +138,8 @@ public class Menu {
         // Prompt user to enter info
         System.out.println("Enter information about an expense:");
         // Get user inputs for name, email, and each category of expenses
+
+        
         String name = getName();
         String email = getEmail();
         double foodExpenses = getFood();
@@ -142,7 +148,8 @@ public class Menu {
         double transportationExpenses = getTransportation();
         double otherExpenses = getOthers();
         // Store expenses and check if email already exists
-        emailExists = Data.storeExpenses(name, email, foodExpenses, rentExpenses, entertainmentExpenses, transportationExpenses, otherExpenses);
+        LocalDateTime date = null;
+        emailExists = Data.storeExpenses(date, name, email, foodExpenses, rentExpenses, entertainmentExpenses, transportationExpenses, otherExpenses);
         // Confirm that expense was stored successfully
         if (!emailExists) {
             System.out.println("Expense stored successfully.");
@@ -247,12 +254,12 @@ public class Menu {
      * Asks the user details such as name, email and income amount
      */
     private static void menuAddIncome() {
-        System.out.println("Enter information about income: ");
-        String name = getName();
-        String email = getEmail();
-        double incomeAmount = getIncomeAmount();
-        Data.storeIncome(name, email, incomeAmount);
-        System.out.println("Income stored successfully.");
+//        System.out.println("Enter information about income: ");
+//        String name = getName();
+//        String email = getEmail();
+//        double incomeAmount = getIncomeAmount();
+//        Data.storeIncome(name, email, incomeAmount);
+//        System.out.println("Income stored successfully.");
     }
 
     /**
@@ -320,18 +327,19 @@ public class Menu {
      * @return The total income for the user
      */
     private static double getTotalIncome(String email) {
-        // Initialize total income to 0
-        double totalIncome = 0;
-        // Retrieve the arrayList of incomes for the given email
-        ArrayList<Income> incomeList = Data.incomes.getOrDefault(email, new ArrayList<>());
-        // Iterate through the income entries and sum them
-        for (Income income : incomeList) {
-            double incomeAmount = income.getIncomeAmount();
-            // Add the income entries together
-            totalIncome += incomeAmount;
-        }
-        // Return total income
-        return totalIncome;
+//        // Initialize total income to 0
+//        double totalIncome = 0;
+//        // Retrieve the arrayList of incomes for the given email
+//        ArrayList<Income> incomeList = Data.incomes.getOrDefault(email, new ArrayList<>());
+//        // Iterate through the income entries and sum them
+//        for (Income income : incomeList) {
+//            double incomeAmount = income.getIncomeAmount();
+//            // Add the income entries together
+//            totalIncome += incomeAmount;
+//        }
+//        // Return total income
+//        return totalIncome;
+        return 1;
     }
 
     /**
@@ -413,4 +421,35 @@ public class Menu {
             System.out.println("No expenses were found for that email...");
         }
     }
+
+    private static void save() throws IOException {
+        String filename;
+        File file;
+        do {
+            do {
+                System.out.println("Enter a filename: ");
+                filename = scanner.nextLine().trim();
+            } while(filename.isEmpty());
+            file = new File(filename);
+        }while(file.exists() && !file.canWrite());
+        if (FileSaver.save(file, data)) {
+            System.out.printf("Saved to file %s%n", filename);
+        } else {
+            System.out.printf("Failed to save to file %s%n", filename);
+        }
+        FileSaver.save(file);
+    }
+    private static void load() throws IOException {
+        String filename;
+        File file;
+        do {
+            do {
+                System.out.println("Enter a filename: ");
+                filename = scanner.nextLine().trim();
+            } while(!filename.isEmpty());
+            file = new File(filename);
+        }while(!file.exists() || !file.canWrite());
+        FileLoader.load(file);
+    }
+
 }
