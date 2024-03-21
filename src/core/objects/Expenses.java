@@ -1,6 +1,6 @@
 package core.objects;
 
-public class Expenses extends Transaction{
+public class Expenses extends Account {
     private double foodExpenses, rentExpenses, entertainmentExpenses, transportationExpenses, otherExpenses;
     public Expenses(String name, String email, double foodExpenses, double rentExpenses, double entertainmentExpenses, double transportationExpenses, double otherExpenses) {
         super(name, email);
@@ -31,25 +31,6 @@ public class Expenses extends Transaction{
         return otherExpenses;
 
     }
-    public void setFoodExpenses(double foodExpenses) {
-        this.foodExpenses = foodExpenses;
-    }
-
-    public void setRentExpenses(double rentExpenses) {
-        this.rentExpenses = rentExpenses;
-    }
-
-    public void setEntertainmentExpenses(double entertainmentExpenses) {
-        this.entertainmentExpenses = entertainmentExpenses;
-    }
-
-    public void setTransportationExpenses(double transportationExpenses) {
-        this.transportationExpenses = transportationExpenses;
-    }
-
-    public void setOtherExpenses(double otherExpenses) {
-        this.otherExpenses = otherExpenses;
-    }
 
     @Override
     public String toString() {
@@ -61,4 +42,9 @@ public class Expenses extends Transaction{
                 ", otherExpenses=" + otherExpenses +
                 '}';
     }
+
+//    @Override
+//    public int hashcode() {
+//        return 0;
+//    }
 }

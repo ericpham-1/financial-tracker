@@ -1,6 +1,6 @@
 package core.objects;
 
-public class Income extends Transaction{
+public class Income extends Account {
     private double incomeAmount;
     public Income(String name, String email, double incomeAmount) {
         super(name, email);
