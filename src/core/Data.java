@@ -44,16 +44,17 @@ public class Data {
      */
     public static boolean storeExpenses(Expenses expenses) {
         // Add email to the set of unique emails
-        emails.add(expenses.getEmail());
+        String email = expenses.getEmail();
+        emails.add(email);
         // Check if the email already exists in the expenses map
-        if (Data.expenses.containsKey(expenses.getEmail())) {
+        if (Data.expenses.containsKey(email)) {
             // Update existing expenses entry for the email
-            Data.expenses.get(expenses.getEmail()).add(expenses);
+            Data.expenses.get(email).add(expenses);
         } else {
             // Otherwise, create a new entry for the email in the expenses map
             ArrayList<Expenses> expensesEmailEntry = new ArrayList<>();
             expensesEmailEntry.add(expenses);
-            Data.expenses.put(expenses.getEmail(), expensesEmailEntry);
+            Data.expenses.put(email, expensesEmailEntry);
         }
         return true;
     }
@@ -64,17 +65,18 @@ public class Data {
      */
     public static void storeIncome(Income income) {
         // Add email to the set of unique emails
-        emails.add(income.getEmail());
+        String email = income.getEmail();
+        emails.add(email);
 
         // Check if the email already exists in the incomes map
-        if (incomes.containsKey(income.getEmail())) {
+        if (incomes.containsKey(email)) {
             // Update existing incomes entry
-            incomes.get(income.getEmail()).add(income);
+            incomes.get(email).add(income);
         } else {
             // Create a new entry for the email in the incomes map
             ArrayList<Income> incomeEmailEntry = new ArrayList<>();
             incomeEmailEntry.add(income);
-            incomes.put(income.getEmail(), incomeEmailEntry);
+            incomes.put(email, incomeEmailEntry);
         }
     }
 
