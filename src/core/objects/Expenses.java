@@ -33,6 +33,25 @@ public class Expenses extends Transaction{
         return otherExpenses;
 
     }
+    public void setFoodExpenses(double foodExpenses) {
+        this.foodExpenses = foodExpenses;
+    }
+
+    public void setRentExpenses(double rentExpenses) {
+        this.rentExpenses = rentExpenses;
+    }
+
+    public void setEntertainmentExpenses(double entertainmentExpenses) {
+        this.entertainmentExpenses = entertainmentExpenses;
+    }
+
+    public void setTransportationExpenses(double transportationExpenses) {
+        this.transportationExpenses = transportationExpenses;
+    }
+
+    public void setOtherExpenses(double otherExpenses) {
+        this.otherExpenses = otherExpenses;
+    }
 
     @Override
     public String toString() {

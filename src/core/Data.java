@@ -33,30 +33,27 @@ public class Data {
 
     /**
      * Stores expense information from the user
-     * @param name name of the user
-     * @param email email address of the user
-     * @param foodExpenses the amount of expenses for the food category
-     * @param rentExpenses the amount of expenses for the rent category
-     * @param entertainmentExpenses the amount of expenses for the entertainment category
-     * @param transportationExpenses the amount of expenses for the transportation category
-     * @param otherExpenses the amount of expenses for the other category
+//     * @param name name of the user
+//     * @param email email address of the user
+//     * @param foodExpenses the amount of expenses for the food category
+//     * @param rentExpenses the amount of expenses for the rent category
+//     * @param entertainmentExpenses the amount of expenses for the entertainment category
+//     * @param transportationExpenses the amount of expenses for the transportation category
+//     * @param otherExpenses the amount of expenses for the other category
      * @return returns false if the storage was successful
      */
-    public static boolean storeExpenses(String name, String email, double foodExpenses, double rentExpenses, double entertainmentExpenses, double transportationExpenses, double otherExpenses) {
+    public static boolean storeExpenses(Expenses expenses) {
         // Add email to the set of unique emails
-        emails.add(email);
-
-        Expenses expenses = new Expenses(name, email, foodExpenses, rentExpenses, entertainmentExpenses, transportationExpenses, otherExpenses);
-
+        emails.add(expenses.getEmail());
         // Check if the email already exists in the expenses map
-        if (Data.expenses.containsKey(email)) {
+        if (Data.expenses.containsKey(expenses.getEmail())) {
             // Update existing expenses entry for the email
-            Data.expenses.get(email).add(expenses);
+            Data.expenses.get(expenses.getEmail()).add(expenses);
         } else {
             // Otherwise, create a new entry for the email in the expenses map
             ArrayList<Expenses> expensesEmailEntry = new ArrayList<>();
             expensesEmailEntry.add(expenses);
-            Data.expenses.put(email, expensesEmailEntry);
+            Data.expenses.put(expenses.getEmail(), expensesEmailEntry);
         }
         return true;
     }
