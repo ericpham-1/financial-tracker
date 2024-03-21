@@ -1,5 +1,6 @@
-package core;
+package core.util;
 
+import core.Data;
 import core.objects.Expenses;
 import core.objects.Income;
 
