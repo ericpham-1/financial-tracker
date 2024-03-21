@@ -61,25 +61,20 @@ public class Data {
     /**
      * Stores income info for the user
      * If the user email already exists, the income entry is updated
-     *
-     * @param name  name associated with the income entry
-     * @param email email address
      */
-    public static void storeIncome(String name, String email, double incomeAmount) {
+    public static void storeIncome(Income income) {
         // Add email to the set of unique emails
-        emails.add(email);
-
-        Income income = new Income(name, email, incomeAmount);
+        emails.add(income.getEmail());
 
         // Check if the email already exists in the incomes map
-        if (incomes.containsKey(email)) {
+        if (incomes.containsKey(income.getEmail())) {
             // Update existing incomes entry
-            incomes.get(email).add(income);
+            incomes.get(income.getEmail()).add(income);
         } else {
             // Create a new entry for the email in the incomes map
             ArrayList<Income> incomeEmailEntry = new ArrayList<>();
             incomeEmailEntry.add(income);
-            incomes.put(email, incomeEmailEntry);
+            incomes.put(income.getEmail(), incomeEmailEntry);
         }
     }
 
