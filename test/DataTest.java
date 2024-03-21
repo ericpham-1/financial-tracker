@@ -2,8 +2,14 @@ import core.Data;
 import core.Menu;
 import core.objects.Expenses;
 import core.objects.Income;
+import core.util.FileLoader;
+import core.util.FileSaver;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.io.File;
+import java.io.IOException;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class DataTest {
@@ -11,48 +17,50 @@ class DataTest {
     // False = no errors
     // True = errors
     private Data data;
+    private File file;
 
     @BeforeEach
     void setUp() {
         data = new Data();
+        file = new File("data.txt");
     }
 
-    @org.junit.jupiter.api.Test
-    void testStoreExpenses1() {
+    @Test
+    void StoreExpenses1() {
         Expenses newExpense1 = new Expenses("Bob John", "bobjohn@ucalgary.ca", 100, 200, 150, 50, 75);
         boolean result1 = data.storeExpenses(newExpense1);
         assertFalse(result1);
     }
 
-    @org.junit.jupiter.api.Test
-    void testStoreExpenses2() {
+    @Test
+    void StoreExpenses2() {
         Expenses newExpense2 = new Expenses("Bob John", "bobjohn@ucalgary.ca", 50, 100, 75, 25, 50);
         boolean result2 = data.storeExpenses(newExpense2);
         assertFalse(result2);
     }
 
-    @org.junit.jupiter.api.Test
-        void testStoreExpenses3() {
+    @Test
+        void StoreExpenses3() {
         Expenses newExpense3 = new Expenses("steve clifftop", "sclifftop@ucalgary.ca", 0, 0, 0, 0, 0);
         boolean result3 = data.storeExpenses(newExpense3);
         assertFalse(result3);
     }
 
-    @org.junit.jupiter.api.Test
-        void testStoreExpenses4() {
+    @Test
+        void StoreExpenses4() {
             Expenses newExpense4 = new Expenses("jonathan hobson", "jon.hobson@ucalgary.ca", -50, -100, -75, -25, -50);
             boolean result4 = data.storeExpenses(newExpense4);
             assertFalse(result4, "Expenses should be stored successfully for negative values.");
         }
-    @org.junit.jupiter.api.Test
-    void testStoreExpenses5() {
+    @Test
+    void StoreExpenses5() {
         Expenses newExpense5 = new Expenses("may", "may.liu1@ucalgary.ca", 12.257, 54.224456, 1.111111, 2.346, 50);
         boolean result5 = data.storeExpenses(newExpense5);
         assertFalse(result5, "Expenses should be stored successfully for values with more than 2 decimal points.");
     }
 
-    @org.junit.jupiter.api.Test
-    void testStoreExpenses6() {
+    @Test
+    void StoreExpenses6() {
         Expenses newExpense6 = new Expenses("p", "p@ucalgary.ca", 1000, 2000, 1500, 500, 750);
         boolean result6 = data.storeExpenses(newExpense6);
         assertFalse(result6, "Expenses should be stored successfully for large values.");
@@ -60,43 +68,43 @@ class DataTest {
 
     // -------------------------------------------------------------------------------------
 
-    @org.junit.jupiter.api.Test
-    void testStoreIncome1() {
+    @Test
+    void StoreIncome1() {
         Income newIncome1 = new Income("Steve Jobs", "stevejobs@ucalgary.ca", 3000);
         boolean result1 = data.storeIncome(newIncome1);
         assertFalse(result1);
     }
 
 
-    @org.junit.jupiter.api.Test
-    void testStoreIncome2() {
+    @Test
+    void StoreIncome2() {
         Income newIncome2 = new Income("Steve Jobs", "stevejobs@ucalgary.ca", 200);
         boolean result2 = data.storeIncome(newIncome2);
         assertFalse(result2);
     }
 
-    @org.junit.jupiter.api.Test
+    @Test
     void testStoreIncome3() {
         Income newIncome3 = new Income("Steve Jobs", "stevejobs@ucalgary.ca", -60);
         boolean result3 = data.storeIncome(newIncome3);
         assertFalse(result3);
     }
 
-    @org.junit.jupiter.api.Test
+    @Test
     void storeIncome4() {
         Income newIncome4 = new Income("sam belton", "sambelton1@ucalgary.ca", 232.23726318736812736);
         boolean result4 = data.storeIncome(newIncome4);
         assertFalse(result4);
     }
 
-    @org.junit.jupiter.api.Test
+    @Test
     void storeIncome5() {
         Income newIncome5 = new Income("may liu", "mayliu@ucalgary.ca", 1000000);
         boolean result5 = data.storeIncome(newIncome5);
         assertFalse(result5);
     }
 
-    @org.junit.jupiter.api.Test
+    @Test
     void storeIncome6() {
         Income newIncome6 = new Income("eric pham", "ericpham@ucalgary.ca", 0);
         boolean result6 = data.storeIncome(newIncome6);
@@ -105,7 +113,7 @@ class DataTest {
 
 //     -------------------------------------------------------------------------------------
 
-    @org.junit.jupiter.api.Test
+    @Test
     void calculateSpendingBreakdown1() {
         String testEmail = "bobjohn@ucalgary.ca";
         Expenses expense1 = new Expenses("Bob John", testEmail, 200, 0, 0, 0, 0);
@@ -116,7 +124,7 @@ class DataTest {
     }
 
 
-    @org.junit.jupiter.api.Test
+    @Test
     void calculateSpendingBreakdown2() {
         String testEmail = "sam@ucalgary.ca";
         Expenses expense2 = new Expenses("Samuel", testEmail, 200, 300, 400, 500, 600);
@@ -128,14 +136,14 @@ class DataTest {
         assertEquals(600, Menu.calculateSpendingBreakdown(testEmail, "OTHER"));
     }
 
-    @org.junit.jupiter.api.Test
+    @Test
     void calculateSpendingBreakdown3() {
         String testEmail = "may@ucalgary.ca";
         Expenses expense3 = new Expenses("May", testEmail, 0, 0, 0, 0, 0);
         Menu.getData().storeExpenses(expense3);
         assertEquals(0, Menu.calculateSpendingBreakdown(testEmail, "RENT"));
     }
-    @org.junit.jupiter.api.Test
+    @Test
     void calculateSpendingBreakdown4() {
         String testEmail = "fam@ucalgary.ca";
         Expenses expense1 = new Expenses("fam", testEmail, 100.0, 0.0,0.0,0.0,0.0);
@@ -149,12 +157,40 @@ class DataTest {
         assertEquals(150.0, Menu.calculateSpendingBreakdown(testEmail, "ENTERTAINMENT"));
     }
 
-    @org.junit.jupiter.api.Test
+    @Test
     void calculateSpendingBreakdown5() {
         String testEmail = "nah@ucalgary.ca";
         Expenses expense = new Expenses("Nah", testEmail,50.0, 0.0, 0.0,0.0,0.0);
         Menu.getData().storeExpenses(expense);
         assertEquals(0.0, Menu.calculateSpendingBreakdown(testEmail, "RENT"));
     }
+
+    //     -------------------------------------------------------------------------------------
+
+    @Test
+    void saveData1() {
+        boolean save = FileSaver.save(file, data);
+        assertTrue(save);
+        assertTrue(file.exists());
+    }
+
+    @Test
+    void saveData2() {
+        FileSaver.save(file, data);
+        Data loadedData = core.util.FileLoader.load(file);
+        assertNotNull(loadedData);
+    }
+
+    @Test
+    void saveData3() {
+        File nonExistentFile = new File("doesNotExist.txt");
+        Data loadedData = FileLoader.load(nonExistentFile);
+        assertNull(loadedData);
+    }
+
+    //     -------------------------------------------------------------------------------------
+
+
+
 
 }
