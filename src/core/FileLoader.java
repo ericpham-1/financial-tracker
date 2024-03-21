@@ -8,7 +8,8 @@ import java.io.IOException;
 import java.util.Scanner;
 
 public class FileLoader {
-    public static Data load(File file, Data data) {
+    public static Data load(File file) {
+        Data data = new Data();
         try (Scanner scanner = new Scanner(file)) {
             while (scanner.hasNextLine()) {
                 String line = scanner.nextLine();

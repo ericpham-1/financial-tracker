@@ -524,11 +524,12 @@ public class Menu {
 
             file = new File(filename);
         }while(!file.exists() || !file.canRead());
-        FileLoader.load(file, data);
+        Data data = FileLoader.load(file);
         if (data == null) {
             System.err.printf("Failed to load data from file %s%n", filename);
         } else {
             System.out.println("Successfully loaded data!");
+            Menu.data = data;
         }
     }
 
