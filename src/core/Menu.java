@@ -73,38 +73,48 @@ public class Menu {
     public static void menuLoop() {
         // Print menu options
         System.out.println(optMessage);
+
         // Read user's choice from input
         String choice = scanner.nextLine();
-        int option = Integer.parseInt(choice);
-        // Continue displaying the menu until user chooses to exit
-        while (option != 0) {
-            // Check if option is within valid range
-            if (option > 0 && option < options.size()) {
+
+        while (!choice.equals("0")) {
+            try {
+                int option = Integer.parseInt(choice);
+                // Check if option is within valid range
+                if (option > 0 && option < options.size()) {
+                    System.out.println("Press Enter key to continue...");
+                    scanner.nextLine();
+                }
+                // Execute the selected menu option
+                switch (option) {
+                    case 1 -> menuAddExpense();
+                    case 2 -> menuAddIncome();
+                    case 3 -> menuCurrentBalance();
+                    case 4 -> menuAverageSpendingByCategory();
+                    case 5 -> menuSpendingBreakdown();
+                    case 6 -> menuViewAccountSummary();
+                    case 7 -> menuAccountAnalysis();
+                    case 8 -> menuSaveData();
+                    case 9 -> menuLoadData();
+                    default -> {
+                        System.out.printf("Option %d not recognized%n", option);  // if the user inputs something that is not recognized
+                        System.out.println("Please enter a valid option");
+                    }
+                }
+            } catch (NumberFormatException e) {
+                // if the user enters an invalid option type (e.g. String type)
+                System.out.println("Invalid input. Enter a number.");
+            }
+
+                // Prompt the user to press enter to continue
                 System.out.println("Press Enter key to continue...");
                 scanner.nextLine();
-            }
-            // Execute the selected menu option
-            switch (option) {
-                case 1 -> menuAddExpense();
-                case 2 -> menuAddIncome();
-                case 3 -> menuCurrentBalance();
-                case 4 -> menuAverageSpendingByCategory();
-                case 5 -> menuSpendingBreakdown();
-                case 6 -> menuViewAccountSummary();
-                case 7 -> menuAccountAnalysis();
-                case 8 -> menuSaveData();
-                case 9 -> menuLoadData();
-                default -> System.out.printf("Option %d not recognized%n", option);  // if the user inputs something that is not recognized
-            }
-            // Prompt the user to press enter to continue
-            System.out.println("Press Enter key again to continue...");
-            scanner.nextLine();
-            System.out.println(optMessage);
+                System.out.println(optMessage);
 
-            // Read user's choice for the next iteration
-            choice = scanner.nextLine();
-            option = Integer.parseInt(choice);
-        }
+                // Read user's choice for the next iteration
+                choice = scanner.nextLine();
+
+            }
         System.out.printf("Thanks for using this program.%nBye!%n");
     }
 
@@ -519,7 +529,6 @@ public class Menu {
             System.err.printf("Failed to load data from file %s%n", filename);
         } else {
             System.out.println("Successfully loaded data!");
-            Menu.data = data;
         }
     }
 
