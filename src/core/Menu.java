@@ -4,6 +4,7 @@ import core.objects.Expenses;
 import core.objects.Income;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -34,7 +35,8 @@ public class Menu {
         options.add("View total spending breakdown");
         options.add("View account summary");
         options.add("Analyze account");
-
+        options.add("Save Data");
+        options.add("Load Data");
     }
 
     // Message at the beginning of menu
@@ -90,6 +92,8 @@ public class Menu {
                 case 5 -> menuSpendingBreakdown();
                 case 6 -> menuViewAccountSummary();
                 case 7 -> menuAccountAnalysis();
+                case 8 -> menuSaveData();
+                case 9 -> menuLoadData();
                 default -> System.out.printf("Option %d not recognized%n", option);  // if the user inputs something that is not recognized
             }
             // Prompt the user to press enter to continue
@@ -102,6 +106,22 @@ public class Menu {
             option = Integer.parseInt(choice);
         }
         System.out.printf("Thanks for using this program.%nBye!%n");
+    }
+
+    private static void menuLoadData() {
+        try {
+                load();
+            } catch (IOException e) {
+                System.out.println("Failed to load data: " + e.getMessage());
+            }
+    }
+
+    private static void menuSaveData() {
+        try {
+            save();
+        } catch (IOException e) {
+            System.out.println("Failed to save data: " + e.getMessage());
+        }
     }
 
 
@@ -490,10 +510,17 @@ public class Menu {
             do {
                 System.out.println("Enter a filename: ");
                 filename = scanner.nextLine().trim();
-            } while(!filename.isEmpty());
+            } while(filename.isEmpty());
+
             file = new File(filename);
-        }while(!file.exists() || !file.canWrite());
+        }while(!file.exists() || !file.canRead());
         FileLoader.load(file, data);
+        if (data == null) {
+            System.err.printf("Failed to load data from file %s%n", filename);
+        } else {
+            System.out.println("Successfully loaded data!");
+            Menu.data = data;
+        }
     }
 
 }

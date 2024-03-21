@@ -18,6 +18,7 @@ import java.util.HashMap;
  */
 
 public class Data {
+
     /**
      * Hashmaps to store user expenses and incomes
      * expenses and incomes entries are linked with time
