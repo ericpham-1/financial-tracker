@@ -50,20 +50,27 @@ class DataTest {
         void StoreExpenses4() {
             Expenses newExpense4 = new Expenses("jonathan hobson", "jon.hobson@ucalgary.ca", -50, -100, -75, -25, -50);
             boolean result4 = data.storeExpenses(newExpense4);
-            assertFalse(result4, "Expenses should be stored successfully for negative values.");
+            assertFalse(result4);
         }
     @Test
     void StoreExpenses5() {
         Expenses newExpense5 = new Expenses("may", "may.liu1@ucalgary.ca", 12.257, 54.224456, 1.111111, 2.346, 50);
         boolean result5 = data.storeExpenses(newExpense5);
-        assertFalse(result5, "Expenses should be stored successfully for values with more than 2 decimal points.");
+        assertFalse(result5);
     }
 
     @Test
     void StoreExpenses6() {
         Expenses newExpense6 = new Expenses("p", "p@ucalgary.ca", 1000, 2000, 1500, 500, 750);
         boolean result6 = data.storeExpenses(newExpense6);
-        assertFalse(result6, "Expenses should be stored successfully for large values.");
+        assertFalse(result6);
+    }
+
+    @Test
+    void StoreExpenses7() {
+        Expenses newExpense7 = new Expenses("applebees", "applebees@ucalgary.ca", 0, 1, 2, 3, 4);
+        boolean result7 = data.storeExpenses(newExpense7);
+        assertFalse(result7);
     }
 
     // -------------------------------------------------------------------------------------
@@ -109,6 +116,13 @@ class DataTest {
         Income newIncome6 = new Income("eric pham", "ericpham@ucalgary.ca", 0);
         boolean result6 = data.storeIncome(newIncome6);
         assertFalse(result6);
+    }
+
+    @Test
+    void storeIncome7() {
+        Income newIncome7 = new Income("javad", "bestTA@ucalgary.ca", -37123.12383);
+        boolean result7 = data.storeIncome(newIncome7);
+        assertFalse(result7);
     }
 
 //     -------------------------------------------------------------------------------------
