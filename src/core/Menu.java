@@ -3,9 +3,13 @@ package core;
 import core.objects.Expenses;
 import core.objects.Income;
 
+import java.io.IOException;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+
+import java.io.File;
 
 /**
  * CPSC 233 W24 Group Project core.Menu.java
@@ -463,4 +467,35 @@ public class Menu {
             System.out.println("No expenses were found for that email...");
         }
     }
+
+    private static void save() throws IOException {
+        String filename;
+        File file;
+        do {
+            do {
+                System.out.println("Enter a filename: ");
+                filename = scanner.nextLine().trim();
+            } while(filename.isEmpty());
+            file = new File(filename);
+        }while(file.exists() && !file.canWrite());
+        if (FileSaver.save(data, file)) {
+            System.out.printf("Saved to file %s%n", filename);
+        } else {
+            System.out.printf("Failed to save to file %s%n", filename);
+        }
+        FileSaver.save(file);
+    }
+    private static void load() throws IOException {
+        String filename;
+        File file;
+        do {
+            do {
+                System.out.println("Enter a filename: ");
+                filename = scanner.nextLine().trim();
+            } while(!filename.isEmpty());
+            file = new File(filename);
+        }while(!file.exists() || !file.canWrite());
+        FileLoader.load(file);
+    }
+
 }
